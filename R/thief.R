@@ -91,10 +91,10 @@ thief <- function(
 
   # Check input is a univariate time series
   if (!inherits(y, "ts")) {
-    stop("y must be a time series object")
+    stop("y must be a time series object", call. = FALSE)
   }
   if (NCOL(y) > 1L) {
-    stop("y must be a univariate time series")
+    stop("y must be a univariate time series", call. = FALSE)
   }
 
   # The seasonal period is always the frequency of y
@@ -104,7 +104,8 @@ thief <- function(
     )
     if (m != frequency(y)) {
       stop(
-        "m must equal frequency(y). To use a different seasonal period, set the frequency of y using ts()"
+        "m must equal frequency(y). To use a different seasonal period, set the frequency of y using ts()",
+        call. = FALSE
       )
     }
   }
@@ -112,21 +113,21 @@ thief <- function(
 
   # Make sure the time series is seasonal
   if (m <= 1L) {
-    stop("Seasonal period (m) must be greater than 1")
+    stop("Seasonal period (m) must be greater than 1", call. = FALSE)
   }
   if (length(y) < 2 * m) {
-    stop("I need at least 2 periods of data")
+    stop("I need at least 2 periods of data", call. = FALSE)
   }
   if (!is.numeric(h) || length(h) != 1L || is.na(h) || h < 1 || h != round(h)) {
-    stop("h must be a positive whole number")
+    stop("h must be a positive whole number", call. = FALSE)
   }
 
   # Check validity of aggregatelist argument
   if (!is.null(aggregatelist)) {
     if (!((1 %in% aggregatelist) && (m %in% aggregatelist))) {
       stop(
-        "aggregatelist must include most disaggregate level (seasonal period m)
-           AND most aggregated level (with seasonal period 1)"
+        "aggregatelist must include 1 (the series itself) and m (the annual aggregate)",
+        call. = FALSE
       )
     }
   }
@@ -171,7 +172,7 @@ thief <- function(
     list(x = y, mean = bts, fitted = fits, residuals = y - fits),
     class = "forecast"
   )
-  out$method <- paste("THieF-", toupper(usemodel), sep = "")
+  out$method <- paste0("THieF-", toupper(usemodel))
   return(out)
 }
 
@@ -222,7 +223,7 @@ th.forecast.loop <- function(y, h, usemodel, forecastfunction, ...) {
     fitted <- y - fc$residuals
   }
   if (is.null(fitted)) {
-    stop("The forecasts must include fitted values or residuals")
+    stop("The forecasts must include fitted values or residuals", call. = FALSE)
   }
   resid <- y - fitted
   mse <- mean(resid^2, na.rm = TRUE)

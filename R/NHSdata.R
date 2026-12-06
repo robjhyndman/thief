@@ -40,13 +40,9 @@
 #' # Reconciled forecasts
 #' reconciled <- reconcilethief(base)
 #'
-#' main <- paste(names(totalagg), " (k=",
-#'   52 / unlist(lapply(reconciled, frequency)), ")",
-#'   sep = ""
-#' )
+#' main <- paste0(names(totalagg), " (k=", 52 / sapply(reconciled, frequency), ")")
 #' par(mfrow = c(2, 3))
-#' for (i in 6:1)
-#' {
+#' for (i in 6:1) {
 #'   ylim <- range(base[[i]]$mean, base[[i]]$x, reconciled[[i]]$mean)
 #'   plot(base[[i]],
 #'     main = main[i], fcol = "white",

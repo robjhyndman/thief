@@ -34,7 +34,7 @@ tsaggregates <- function(
       m < 1 ||
       abs(m - round(m)) > 1e-8
   ) {
-    stop("m must be a positive whole number")
+    stop("m must be a positive whole number", call. = FALSE)
   }
   m <- as.integer(round(m))
 
@@ -43,7 +43,7 @@ tsaggregates <- function(
   mout <- mout[m %% mout == 0L]
   mout <- mout[mout <= n]
   if (length(mout) == 0L) {
-    stop("Series too short for aggregation")
+    stop("Series too short for aggregation", call. = FALSE)
   }
 
   # If user has specified aggregatelist, then consider only those aggregates
@@ -51,7 +51,7 @@ tsaggregates <- function(
     mout <- mout[mout %in% aggregatelist]
   }
   if (length(mout) == 0L) {
-    stop("No valid factors in aggregatelist argument")
+    stop("No valid factors in aggregatelist argument", call. = FALSE)
   }
 
   k <- length(mout)
@@ -85,7 +85,7 @@ tsaggregates <- function(
     names(y.out)[mout == 2L] <- "Biannual"
     names(y.out)[mout == 1L] <- "Quarterly"
   } else if (m == 12L) {
-    names(y.out) <- paste(mout, "-Monthly", sep = "")
+    names(y.out) <- paste0(mout, "-Monthly")
     names(y.out)[mout == 12L] <- "Annual"
     names(y.out)[mout == 6L] <- "Biannual"
     names(y.out)[mout == 3L] <- "Quarterly"
@@ -93,28 +93,28 @@ tsaggregates <- function(
   } else if (m == 7L) {
     names(y.out)[mout == 7L] <- "Weekly"
     names(y.out)[mout == 1L] <- "Daily"
-  } else if (m == 24L | m == 168L | m == 8760L) {
-    names(y.out) <- paste(mout, "-Hourly", sep = "")
+  } else if (m %in% c(24L, 168L, 8760L)) {
+    names(y.out) <- paste0(mout, "-Hourly")
     j <- mout %% 24L == 0L
-    names(y.out)[j] <- paste(mout[j] / 24L, "-Daily", sep = "")
+    names(y.out)[j] <- paste0(mout[j] / 24L, "-Daily")
     j <- mout %% 168L == 0L
-    names(y.out)[j] <- paste(mout[j] / 168L, "-Weekly", sep = "")
+    names(y.out)[j] <- paste0(mout[j] / 168L, "-Weekly")
     j <- mout %% 8760L == 0L
-    names(y.out)[j] <- paste(mout[j] / 8760L, "-Yearly", sep = "")
+    names(y.out)[j] <- paste0(mout[j] / 8760L, "-Yearly")
     names(y.out)[mout == 8760L] <- "Annual"
     names(y.out)[mout == 2190L] <- "Quarterly"
     names(y.out)[mout == 168L] <- "Weekly"
     names(y.out)[mout == 24L] <- "Daily"
     names(y.out)[mout == 1L] <- "Hourly"
-  } else if (m == 48L | m == 336L | m == 17520L) {
+  } else if (m %in% c(48L, 336L, 17520L)) {
     j <- mout %% 2L == 0L
-    names(y.out)[j] <- paste(mout[j] / 2L, "-Hourly", sep = "")
+    names(y.out)[j] <- paste0(mout[j] / 2L, "-Hourly")
     j <- mout %% 48L == 0L
-    names(y.out)[j] <- paste(mout[j] / 48L, "-Daily", sep = "")
+    names(y.out)[j] <- paste0(mout[j] / 48L, "-Daily")
     j <- mout %% 336L == 0L
-    names(y.out)[j] <- paste(mout[j] / 336L, "-Weekly", sep = "")
+    names(y.out)[j] <- paste0(mout[j] / 336L, "-Weekly")
     j <- mout %% 17520L == 0L
-    names(y.out)[j] <- paste(mout[j] / 17520L, "-Yearly", sep = "")
+    names(y.out)[j] <- paste0(mout[j] / 17520L, "-Yearly")
     names(y.out)[mout == 17520L] <- "Annual"
     names(y.out)[mout == 4380L] <- "Quarterly"
     names(y.out)[mout == 336L] <- "Weekly"
@@ -122,7 +122,7 @@ tsaggregates <- function(
     names(y.out)[mout == 2L] <- "Hourly"
     names(y.out)[mout == 1L] <- "Half-hourly"
   } else if (m == 52L) {
-    names(y.out) <- paste(mout, "-Weekly", sep = "")
+    names(y.out) <- paste0(mout, "-Weekly")
     names(y.out)[mout == 52L] <- "Annual"
     names(y.out)[mout == 26L] <- "Biannual"
     names(y.out)[mout == 13L] <- "Quarterly"

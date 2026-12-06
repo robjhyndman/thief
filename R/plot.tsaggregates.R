@@ -25,13 +25,13 @@ plot.tsaggregates <- function(x, series = "all", ...) {
   tmp <- mts.from.tsaggregates(x, series, ...)
   args <- tmp$args
   args$x <- tmp$tsmat
-  if (!is.element("main", names(args))) {
+  if (!("main" %in% names(args))) {
     args$main <- deparse(substitute(x))
   }
-  if (length(tmp$series) == 1L & !is.element("ylab", names(args))) {
+  if (length(tmp$series) == 1L && !("ylab" %in% names(args))) {
     args$ylab <- names(x)[tmp$series]
   }
-  if (length(tmp$series) <= 6L & !is.element("nc", names(args))) {
+  if (length(tmp$series) <= 6L && !("nc" %in% names(args))) {
     args$nc <- 1L
   }
   do.call(plot.ts, args)
@@ -47,10 +47,10 @@ autoplot.tsaggregates <- function(object, series = "all", ...) {
   args <- tmp$args
   args$object <- tmp$tsmat
   args$facets <- TRUE
-  if (!is.element("main", names(args))) {
+  if (!("main" %in% names(args))) {
     args$main <- deparse(substitute(object))
   }
-  if (!is.element("ylab", names(args))) {
+  if (!("ylab" %in% names(args))) {
     if (length(tmp$series) == 1L) {
       args$ylab <- names(object)[tmp$series]
     } else {
@@ -69,10 +69,10 @@ mts.from.tsaggregates <- function(x, series, ...) {
     series <- seq_len(nseries)
   }
   if (length(series) > 10L) {
-    stop("Too many series to plot. Please select a subset.")
+    stop("Too many series to plot. Please select a subset.", call. = FALSE)
   }
-  if (min(series) < 1L | max(series) > nseries) {
-    stop(paste("series should be between 1 and", nseries))
+  if (min(series) < 1L || max(series) > nseries) {
+    stop("series should be between 1 and ", nseries, call. = FALSE)
   }
 
   args <- list(...)
@@ -97,15 +97,15 @@ mts.from.tsaggregates <- function(x, series, ...) {
   colnames(tsmat) <- names(x)
   tsmat <- tsmat[, series]
 
-  if (!is.element("xlab", names(args))) {
+  if (!("xlab" %in% names(args))) {
     m <- frequency(x[[1]])
-    if (m == 12L | m == 4L | m == 8760L | m == 17520L) {
+    if (m %in% c(4L, 12L, 8760L, 17520L)) {
       args$xlab <- "Year"
     } else if (m == 7L) {
       args$xlab <- "Week"
-    } else if (m == 24L | m == 48L) {
+    } else if (m %in% c(24L, 48L)) {
       args$xlab <- "Day"
-    } else if (m == 168L | m == 336L) {
+    } else if (m %in% c(168L, 336L)) {
       args$xlab <- "Week"
     } else {
       args$xlab <- "Time"

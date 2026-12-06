@@ -50,8 +50,7 @@
 #'
 #' # Plot forecasts before and after reconcilation
 #' par(mfrow = c(2, 3))
-#' for (i in seq_along(fc))
-#' {
+#' for (i in seq_along(fc)) {
 #'   plot(reconciled[[i]], main = names(aggts)[i])
 #'   lines(fc[[i]]$mean, col = "red")
 #' }
@@ -73,12 +72,12 @@ reconcilethief <- function(
     )
   }
   if (comb == "mse" && is.null(mse)) {
-    stop("comb = \"mse\" needs the mse argument")
+    stop("comb = \"mse\" needs the mse argument", call. = FALSE)
   }
 
   # If forecasts is a list of forecast objects, then
   # extract list of forecast time series and list of residual time series
-  if (is.element("forecast", class(forecasts[[1]]))) {
+  if (inherits(forecasts[[1]], "forecast")) {
     returnclass <- "forecast"
     origf <- forecasts
     # Grab residuals
@@ -110,7 +109,7 @@ reconcilethief <- function(
   # Find seasonal periods
   freq <- unlist(lapply(forecasts, frequency))
   if (min(freq) != 1L) {
-    stop("Minimum seasonal period should be 1")
+    stop("Minimum seasonal period should be 1", call. = FALSE)
   }
   m <- max(freq)
   # Put in order
@@ -131,7 +130,7 @@ reconcilethief <- function(
   # Check series each have same equivalent lengths.
   lengths <- unlist(lapply(forecasts, length))
   if (!is.constant(lengths / freq)) {
-    stop("Forecast series must have the same equivalent lengths")
+    stop("Forecast series must have the same equivalent lengths", call. = FALSE)
   }
 
   # Bottom up
@@ -151,13 +150,10 @@ reconcilethief <- function(
 
     # Set up matrix of forecasts in right structure
     nc <- length(forecasts[[1]]) / m
-    fmat <- matrix(0, nrow = 0, ncol = nc)
-    for (i in rev(seq_along(forecasts))) {
-      fmat <- rbind(fmat, matrix(forecasts[[i]], ncol = nc))
-    }
+    fmat <- do.call(rbind, lapply(rev(forecasts), matrix, ncol = nc))
 
     # OLS or WLS reconciliation
-    if (is.element(comb, c("struc", "ols", "mse"))) {
+    if (comb %in% c("struc", "ols", "mse")) {
       if (comb == "struc") {
         weights <- 1 / nsum
       } else if (comb == "ols") {
@@ -175,13 +171,10 @@ reconcilethief <- function(
       # GLS reconciliation
       # Set up matrix of residuals in right structure
       if (is.null(residuals)) {
-        stop("GLS needs residuals")
+        stop("GLS needs residuals", call. = FALSE)
       }
       nc <- length(residuals[[1]]) / m
-      rmat <- matrix(0, nrow = 0, ncol = nc)
-      for (i in rev(seq_along(forecasts))) {
-        rmat <- rbind(rmat, matrix(residuals[[i]], ncol = nc))
-      }
+      rmat <- do.call(rbind, lapply(rev(residuals), matrix, ncol = nc))
       # Drop periods with missing residuals (e.g., first obs of naive fits)
       rmat <- t(rmat)
       rmat <- rmat[stats::complete.cases(rmat), , drop = FALSE]

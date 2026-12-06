@@ -65,8 +65,7 @@ reconciled <- reconcilethief(fc)
 
 # Plot forecasts before and after reconcilation
 par(mfrow = c(2, 3))
-for (i in seq_along(fc))
-{
+for (i in seq_along(fc)) {
   plot(reconciled[[i]], main = names(aggts)[i])
   lines(fc[[i]]$mean, col = "red")
 }

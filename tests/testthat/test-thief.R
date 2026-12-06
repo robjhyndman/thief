@@ -128,3 +128,8 @@ test_that("thief validates h", {
     )
   }
 })
+
+test_that("thief gives a clear error for a non-integer frequency", {
+  y <- ts(rnorm(800), frequency = 365.25)
+  expect_error(thief(y), "frequency\\(y\\) must be a whole number")
+})

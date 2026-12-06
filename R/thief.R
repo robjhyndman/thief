@@ -116,6 +116,12 @@ thief <- function(
   if (m <= 1L) {
     stop("Seasonal period (m) must be greater than 1", call. = FALSE)
   }
+  if (abs(m - round(m)) > 1e-8) {
+    stop(
+      "frequency(y) must be a whole number, as the seasonal period is used to aggregate the series",
+      call. = FALSE
+    )
+  }
   if (length(y) < 2 * m) {
     stop("I need at least 2 periods of data", call. = FALSE)
   }

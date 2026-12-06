@@ -1,11 +1,13 @@
 Package: thief
-Version: 0.3
+Version: 0.3.0.9000
 Title: Temporal Hierarchical Forecasting
 Description: Methods and tools for generating forecasts at different temporal
-    frequencies using a hierarchical time series approach.
+    frequencies using a hierarchical time series approach, as described in
+    Athanasopoulos, Hyndman, Kourentzes and Petropoulos (2017)
+    <doi:10.1016/j.ejor.2017.02.046>.
 Depends:
     R (>= 3.0.2),
-    forecast (>= 7.2)
+    forecast (>= 8.0)
 Imports:
     hts,
     ggplot2,
@@ -14,14 +16,15 @@ Imports:
 Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-LazyData: yes
-ByteCompile: TRUE
+LazyData: true
 Authors@R: c(
-  person("Rob", "Hyndman", role=c("aut", "cre", "cph"), email="Rob.Hyndman@monash.edu"),
-  person("Nikolaos", "Kourentzes", role=c("aut","cph")))
+  person("Rob", "Hyndman", role = c("aut", "cre", "cph"),
+    email = "Rob.Hyndman@monash.edu",
+    comment = c(ORCID = "0000-0002-2140-5352")),
+  person("Nikolaos", "Kourentzes", role = c("aut", "cph")))
 BugReports: https://github.com/robjhyndman/thief/issues
 License: GPL-3
-URL: http://pkg.robjhyndman.com/thief, https://github.com/robjhyndman/thief,
+URL: https://pkg.robjhyndman.com/thief/, https://github.com/robjhyndman/thief
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1

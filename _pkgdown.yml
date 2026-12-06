@@ -1,4 +1,4 @@
-url: http://robjhyndman.github.io/thief
+url: https://pkg.robjhyndman.com/thief/
 template:
   bootstrap: 5
   bootswatch: flatly
@@ -12,9 +12,9 @@ template:
 
 authors:
   Rob Hyndman:
-    href: http://robjhyndman.com
+    href: https://robjhyndman.com
   Nikolaos Kourentzes:
-    href: http://kourentzes.com/forecasting/
+    href: https://kourentzes.com/forecasting/
 navbar:
   type: light
 reference:

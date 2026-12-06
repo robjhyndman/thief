@@ -11,7 +11,7 @@ Authors: Rob J Hyndman and Nikolaos Kourentzes
 
 This package implements the methods described in
 
-[Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and Petropoulos, F. (2016) Forecasting with temporal hierarchies.](http://robjhyndman.com/publications/temporal-hierarchies/)
+Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and Petropoulos, F. (2017) [Forecasting with temporal hierarchies](https://robjhyndman.com/publications/temporal-hierarchies/). *European Journal of Operational Research*, **262**(1), 60--74. [doi:10.1016/j.ejor.2017.02.046](https://doi.org/10.1016/j.ejor.2017.02.046)
 
 ## Installation
 

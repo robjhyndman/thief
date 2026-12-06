@@ -48,7 +48,7 @@ If \code{returnall==FALSE}, only the most disaggregated series is returned.
 }
 \description{
 Takes forecasts of time series at all levels of temporal aggregation
-and combines them using the temporal hierarchical approach of Athanasopoulos et al (2016).
+and combines them using the temporal hierarchical approach of Athanasopoulos et al (2017).
 }
 \examples{
 # Construct aggregates
@@ -70,6 +70,12 @@ for (i in seq_along(fc))
   plot(reconciled[[i]], main = names(aggts)[i])
   lines(fc[[i]]$mean, col = "red")
 }
+}
+\references{
+Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and
+Petropoulos, F. (2017) Forecasting with temporal hierarchies.
+\emph{European Journal of Operational Research}, \strong{262}(1), 60--74.
+\doi{10.1016/j.ejor.2017.02.046}
 }
 \seealso{
 \code{\link[=thief]{thief()}}, \code{\link[=tsaggregates]{tsaggregates()}}

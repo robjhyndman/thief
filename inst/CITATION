@@ -1,26 +1,28 @@
+year <- if (is.null(meta$Date)) format(Sys.Date(), "%Y") else sub("-.*", "", meta$Date)
 
-year <- sub("-.*", "", meta$Date)
-if(!length(year))
-  year <- substr(Sys.Date(),1,4)
-vers <- meta$Version
-if(is.null(vers))
-  vers <- packageVersion("thief")
-vers <- paste("R package version", vers)
-
-citHeader("To cite the thief package in publications, please use:")
-
-bibentry(bibtype = "Manual",
-  title = "{thief}: Temporal HIErarchical Forecasting",
-  author = "Rob J Hyndman and Nikolaos Kourentzes",
+bibentry(
+  bibtype = "Manual",
+  header = "To cite the thief package in publications, please use:",
+  title = "{thief}: Temporal Hierarchical Forecasting",
+  author = c(person("Rob J", "Hyndman"), person("Nikolaos", "Kourentzes")),
   year = year,
-  note = vers,
-  url = "http://pkg.robjhyndman.com/thief")
+  note = paste("R package version", meta$Version),
+  url = "https://pkg.robjhyndman.com/thief/"
+)
 
-bibentry(bibtype = "Article",
-  title="Forecasting with temporal hierarchies",
-  author="Athanasopoulos, George and Hyndman, Rob J and Kourentzes, Nikolaos and Petropoulos, Fotios",
-  journal="European Journal of Operational Research",
-  volume="262",
-  number="1",
-  pages="60--74",
-  year="2017")
+bibentry(
+  bibtype = "Article",
+  title = "Forecasting with temporal hierarchies",
+  author = c(
+    person("George", "Athanasopoulos"),
+    person("Rob J", "Hyndman"),
+    person("Nikolaos", "Kourentzes"),
+    person("Fotios", "Petropoulos")
+  ),
+  journal = "European Journal of Operational Research",
+  volume = "262",
+  number = "1",
+  pages = "60--74",
+  year = "2017",
+  doi = "10.1016/j.ejor.2017.02.046"
+)

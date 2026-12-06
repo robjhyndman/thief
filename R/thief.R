@@ -1,7 +1,7 @@
 #' Temporal hierarchical forecasting
 #'
 #' Takes a time series as input and produces forecasts using
-#' the temporal hierarchical approach of Athanasopoulos et al (2016).
+#' the temporal hierarchical approach of Athanasopoulos et al (2017).
 #'
 #' @param y        Time series input. The seasonal period is `frequency(y)`.
 #' @param m        Deprecated. The seasonal period is always taken from `frequency(y)`.
@@ -40,6 +40,10 @@
 #'   forecast object. It contains the reconciled point forecasts (`mean`),
 #'   fitted values and residuals, but no prediction intervals.
 #'
+#' @references Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and
+#' Petropoulos, F. (2017) Forecasting with temporal hierarchies.
+#' *European Journal of Operational Research*, **262**(1), 60--74.
+#' \doi{10.1016/j.ejor.2017.02.046}
 #' @seealso [reconcilethief()]
 #'
 #' @examples

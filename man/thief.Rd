@@ -56,7 +56,7 @@ fitted values and residuals, but no prediction intervals.
 }
 \description{
 Takes a time series as input and produces forecasts using
-the temporal hierarchical approach of Athanasopoulos et al (2016).
+the temporal hierarchical approach of Athanasopoulos et al (2017).
 }
 \details{
 This function computes the temporal aggregates of \code{y} using
@@ -79,6 +79,12 @@ ftbats <- function(y, h, ...) {
 z <- thief(AEdemand[, 12], forecastfunction = ftbats)
 plot(z)
 }
+}
+\references{
+Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and
+Petropoulos, F. (2017) Forecasting with temporal hierarchies.
+\emph{European Journal of Operational Research}, \strong{262}(1), 60--74.
+\doi{10.1016/j.ejor.2017.02.046}
 }
 \seealso{
 \code{\link[=reconcilethief]{reconcilethief()}}

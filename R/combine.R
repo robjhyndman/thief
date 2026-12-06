@@ -1,7 +1,7 @@
 #' Reconcile temporal hierarchical forecasts
 #'
 #' Takes forecasts of time series at all levels of temporal aggregation
-#' and combines them using the temporal hierarchical approach of Athanasopoulos et al (2016).
+#' and combines them using the temporal hierarchical approach of Athanasopoulos et al (2017).
 #'
 #' @param forecasts List of forecasts. Each element must be a time series of forecasts,
 #' or a forecast object.
@@ -29,6 +29,10 @@
 #' @return
 #'   List of reconciled forecasts in the same format as `forecast`.
 #' If `returnall==FALSE`, only the most disaggregated series is returned.
+#' @references Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and
+#' Petropoulos, F. (2017) Forecasting with temporal hierarchies.
+#' *European Journal of Operational Research*, **262**(1), 60--74.
+#' \doi{10.1016/j.ejor.2017.02.046}
 #' @seealso [thief()], [tsaggregates()]
 #'
 #' @examples

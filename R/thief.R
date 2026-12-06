@@ -175,157 +175,66 @@ thief <- function(
   return(out)
 }
 
-#-------------------------------------------------
-th.forecast <- function(aggy, h = NULL, usemodel, forecastfunction, ...) {
-  # Produce forecasts for multiple temporal aggregation levels with predefined models
-  #
-  # Inputs:
-  #   aggy        List of time series to be forecast
-  #   h           Forecast horizon. Default is m*2
-  #   usemodel    Model used for forecasting each aggregation level
-  #
-  # Outputs:
-  #   frc         Uncombined temporal hierarchy forecasts
-  #   fitted      Uncombined temporal hierarchy fitted values
-  #   residual    Uncombined temporal hierarchy residuals
-  #   mse         Mean squared errors for each temporal aggregation level
-  #   mseh        Mean squared errors per horizon for each temporal aggregation level
-  #
-  # Example:
-  #   aggy <- tsaggregates(USAccDeaths)
-  #   th.forecast(aggy,h=20)
-  #
-  # Nikolaos Kourentzes and Rob J Hyndman
-
-  # Calculate forecast horizons
-  n.k <- length(aggy)
-  freq <- unlist(lapply(aggy, frequency))
-  m <- max(freq)
-  AL <- m / freq
-  H <- m / AL * ceiling(h / m)
-
-  # Initialise
-  frc <- fitted <- resid <- mseh <- vector("list", n.k)
-  mse <- vector("numeric", n.k)
-
-  # Model estimation and forecasts
-  for (k in 1:n.k) {
-    temp <- th.forecast.loop(aggy[[k]], H[[k]], usemodel, forecastfunction, ...)
-    frc[[k]] <- temp$frc
-    fitted[[k]] <- temp$fitted
-    resid[[k]] <- temp$resid
-    mse[k] <- temp$mse
-    mseh[[k]] <- temp$mseh
-  }
-
-  # Return forecasts
-  # names(frc) <- names(fitted) <- names(resid) <- names(mseh) <- names(mse) <- names(aggy)
-
-  return(list(
-    forecast = frc,
-    fitted = fitted,
-    residuals = resid,
-    mse = mse,
-    mseh = mseh
-  ))
+# Forecast each temporal aggregate in aggy. Returns lists of forecasts,
+# fitted values and residuals, and a vector of in-sample MSEs.
+# Nikolaos Kourentzes and Rob J Hyndman
+th.forecast <- function(aggy, h, usemodel, forecastfunction, ...) {
+  freq <- vapply(aggy, frequency, numeric(1))
+  # Forecast whole years at every level, covering at least h periods of y
+  H <- freq * ceiling(h / max(freq))
+  out <- Map(
+    th.forecast.loop,
+    unname(aggy),
+    H,
+    MoreArgs = list(
+      usemodel = usemodel,
+      forecastfunction = forecastfunction,
+      ...
+    )
+  )
+  list(
+    forecast = lapply(out, `[[`, "frc"),
+    fitted = lapply(out, `[[`, "fitted"),
+    residuals = lapply(out, `[[`, "resid"),
+    mse = vapply(out, `[[`, numeric(1), "mse")
+  )
 }
 
-#-------------------------------------------------
+# Forecast univariate series y for h periods, returning the forecasts,
+# the fitted values and residuals for full years, and the in-sample MSE.
 th.forecast.loop <- function(y, h, usemodel, forecastfunction, ...) {
-  # Loop for model forecasts
-  # Produce forecasts and other information for univariate series y
-  # Forecast horizon h
-  # Return list of forecasts, fitted values, residuals, mse, etc.
-
-  m <- frequency(y)
-
   if (!is.null(forecastfunction)) {
     fc <- forecastfunction(y, h, ...)
-    # Check if PI returned.
-    if (!is.null(fc$lower)) {
-      # Check only 80% PI is saved
-      if (is.element(80, fc$level)) {
-        fc$lower <- as.matrix(fc$lower)[, fc$level == 80]
-      } else {
-        fc$lower <- NULL
-      }
-    }
-  } else if (usemodel == "ets") {
-    fit <- try(forecast::ets(y, ...), silent = TRUE)
-    # Do something simpler if ets model doesn't work
-    # This is only necessary for versions of the package before 22 Aug 2016 (7.2beta)
-    if (is.element("try-error", class(fit))) {
-      # Use HW if there is enough data and the data is seasonal
-      if (frequency(y) > 1L & length(y) >= 2 * frequency(y)) {
-        fit <- fc <- forecast::hw(
-          y,
-          h = h,
-          level = 80,
-          initial = "simple",
-          alpha = 0.2,
-          beta = 0.1,
-          gamma = 0.01
-        )
-      } else {
-        # Otherwise just use Holt's
-        fit <- fc <- forecast::holt(
-          y,
-          h = h,
-          level = 80,
-          initial = "simple",
-          alpha = 0.2,
-          beta = 0.1
-        )
-      }
-    } else {
-      fc <- forecast::forecast(fit, h = h, level = 80)
-    }
-  } else if (usemodel == "arima") {
-    fit <- forecast::auto.arima(y, ...)
-    fc <- forecast::forecast(fit, h = h, level = 80)
-  } else if (usemodel == "theta") {
-    fc <- forecast::thetaf(y, h = h, level = 80, ...)
   } else {
-    # Seasonal naive forecast
-    if (usemodel == "snaive") {
-      # Naive forecast
-      fc <- forecast::snaive(y, h = h, level = 80, ...)
-    } else {
-      fc <- forecast::naive(y, h = h, level = 80, ...)
-    }
+    fc <- switch(
+      usemodel,
+      ets = forecast::forecast(forecast::ets(y, ...), h = h),
+      arima = forecast::forecast(forecast::auto.arima(y, ...), h = h),
+      theta = forecast::thetaf(y, h = h, ...),
+      naive = forecast::naive(y, h = h, ...),
+      snaive = forecast::snaive(y, h = h, ...)
+    )
   }
 
-  # Calculate fitted residuals and MSE
+  # Fitted values and residuals on the original scale
   fitted <- fitted(fc)
-  if (is.null(fitted) & !is.null(fc$residuals)) {
+  if (is.null(fitted) && !is.null(fc$residuals)) {
     fitted <- y - fc$residuals
   }
-  if (!is.null(fitted)) {
-    resid <- y - fitted
-  } else {
-    resid <- NULL
+  if (is.null(fitted)) {
+    stop("The forecasts must include fitted values or residuals")
   }
+  resid <- y - fitted
   mse <- mean(resid^2, na.rm = TRUE)
 
-  # Only keep full years of fitted values and residuals
-  # Remove partial year from start
-  tspy <- tsp(y)
-  fullyears <- trunc(length(y) / m)
-  fitted <- ts(utils::tail(fitted, fullyears * m), frequency = m, end = tspy[2])
-  resid <- ts(utils::tail(resid, fullyears * m), frequency = m, end = tspy[2])
-
-  # Compute MSE and MSEH
-  if (!is.null(fc$lower)) {
-    mseh <- ((fc$mean - fc$lower) / stats::qnorm(0.9))^2
-  } else {
-    mseh <- NULL
-  }
-
-  return(list(
+  # Only keep full years, removing any partial year from the start
+  m <- frequency(y)
+  n <- trunc(length(y) / m) * m
+  end <- tsp(y)[2]
+  list(
     frc = fc$mean,
     mse = mse,
-    mseh = mseh,
-    fitted = fitted,
-    resid = resid
-  ))
+    fitted = ts(utils::tail(fitted, n), frequency = m, end = end),
+    resid = ts(utils::tail(resid, n), frequency = m, end = end)
+  )
 }

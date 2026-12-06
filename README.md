@@ -30,7 +30,7 @@ pak::pak("robjhyndman/thief")
 
 ## Usage
 
-```s
+```r
 library(thief)
 thief(USAccDeaths)
 ```

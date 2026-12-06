@@ -7,6 +7,7 @@
 - `thief()` with `comb = "shr"` or `"sam"` now works with naive and snaive models
 - `reconcilethief()` now gives correct results when the forecasts are not ordered from finest to coarsest
 - `plot()` and `autoplot()` of a `tsaggregates` object no longer show length-1 aggregates as zero
+- `plot()` and `autoplot()` of a `tsaggregates` object can select series by name as well as by index
 - `tsaggregates()` now aggregates the first series when `aggregatelist` omits 1, and gives an error for an invalid `m`
 - `reconcilethief()` now returns the same aggregation levels as its input when the forecasts cover only some levels.
   Its `aggregatelist` argument is deprecated, as the levels are taken from the frequencies of the forecasts.

@@ -4,7 +4,8 @@
 #'
 #' @param x `tsaggregates` object, produced by [tsaggregates()].
 #' @param object `tsaggregates` object, produced by [tsaggregates()].
-#' @param series The indexes of the series to plot. By default, all series are plotted.
+#' @param series The series to plot, given by their indexes or names. By
+#' default, all series are plotted.
 #' @param ... Other arguments passed to [stats::plot.ts()]
 #' or [forecast::autoplot.ts()].
 #'
@@ -13,6 +14,7 @@
 #' @examples
 #' deathagg <- tsaggregates(USAccDeaths)
 #' plot(deathagg, series = c(1, 2, 4, 6))
+#' plot(deathagg, series = c("Monthly", "Annual"))
 #'
 #' library(ggplot2)
 #' autoplot(deathagg)
@@ -67,6 +69,18 @@ mts.from.tsaggregates <- function(x, series, ...) {
 
   if (identical(series, "all")) {
     series <- seq_len(nseries)
+  } else if (is.character(series)) {
+    unknown <- setdiff(series, names(x))
+    if (length(unknown) > 0L) {
+      stop(
+        "Unknown series: ",
+        paste(unknown, collapse = ", "),
+        ". Choose from: ",
+        paste(names(x), collapse = ", "),
+        call. = FALSE
+      )
+    }
+    series <- match(series, names(x))
   }
   if (length(series) > 10L) {
     stop("Too many series to plot. Please select a subset.", call. = FALSE)

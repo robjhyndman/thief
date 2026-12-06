@@ -42,3 +42,16 @@ test_that("a length-1 aggregate is shown as its value, not zero", {
   tsmat <- mts.from.tsaggregates(agg, "all")$tsmat
   expect_true(all(tsmat[, "Annual"] == sum(y)))
 })
+
+test_that("series can be selected by name", {
+  agg <- tsaggregates(USAccDeaths)
+  byname <- mts.from.tsaggregates(agg, c("Monthly", "Annual"))
+  expect_equal(byname, mts.from.tsaggregates(agg, c(1, 6)))
+  expect_error(
+    mts.from.tsaggregates(agg, c("Monthly", "Weekly")),
+    "Unknown series: Weekly"
+  )
+  pdf(NULL)
+  on.exit(dev.off())
+  expect_no_error(plot(agg, series = "Annual"))
+})

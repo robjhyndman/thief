@@ -12,6 +12,7 @@
 - `comb = "mse"` now weights each level correctly when only some aggregation levels are used
 - `comb = "sam"` now gives an error, rather than unreliable forecasts, when there are too few periods of residuals to estimate the covariance matrix
 - `reconcilethief()` now uses residuals on the original scale, so GLS reconciliation of Box-Cox models is correct
+- `reconcilethief()` now discards partial years from residuals passed in the `residuals` argument, as it already did for residuals taken from forecast objects
 - `thief()` gives a clear error when `frequency(y)` is not a whole number
 - `thief()` now checks that `h` is a positive whole number, records the series name, and labels forecasts from an anonymous `forecastfunction` as `"THieF-CUSTOM"`
 - `tsaggregates()` now returns a `ts` as the first element when `y` is not a `ts`

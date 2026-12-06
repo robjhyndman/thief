@@ -86,17 +86,6 @@ reconcilethief <- function(
       for (i in seq_along(forecasts)) {
         residuals[[i]] <- residuals(forecasts[[i]], type = "response")
       }
-      # Discard partial years at start of residual series
-      for (i in seq_along(residuals)) {
-        tspy <- tsp(residuals[[i]])
-        m <- tspy[3]
-        fullyears <- trunc(length(residuals[[i]]) / m)
-        residuals[[i]] <- ts(
-          utils::tail(residuals[[i]], fullyears * m),
-          frequency = m,
-          end = tspy[2]
-        )
-      }
     }
     # Grab forecasts
     for (i in seq_along(forecasts)) {
@@ -104,6 +93,21 @@ reconcilethief <- function(
     }
   } else {
     returnclass <- "ts"
+  }
+
+  if (!is.null(residuals)) {
+    # Discard partial years at start of residual series
+    for (i in seq_along(residuals)) {
+      if (is.ts(residuals[[i]])) {
+        tspy <- tsp(residuals[[i]])
+        fullyears <- trunc(length(residuals[[i]]) / tspy[3])
+        residuals[[i]] <- ts(
+          utils::tail(residuals[[i]], fullyears * tspy[3]),
+          frequency = tspy[3],
+          end = tspy[2]
+        )
+      }
+    }
   }
 
   # Find seasonal periods

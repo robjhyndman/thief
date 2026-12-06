@@ -164,3 +164,15 @@ test_that("reconcilethief uses residuals on the original scale", {
     reconcilethief(fc, comb = "shr", residuals = response)
   )
 })
+
+test_that("reconcilethief trims user-supplied residuals to whole years", {
+  set.seed(1)
+  # 101 months: every level has a partial year at the start
+  y <- ts(rnorm(101, 100), start = c(1990, 1), frequency = 12)
+  fc <- lapply(tsaggregates(y), function(x) {
+    forecast::forecast(forecast::ets(x), h = frequency(x))
+  })
+  res <- lapply(fc, function(f) f$x - f$fitted)
+  expect_no_warning(rec <- reconcilethief(fc, comb = "shr", residuals = res))
+  expect_equal(rec, reconcilethief(fc, comb = "shr"))
+})

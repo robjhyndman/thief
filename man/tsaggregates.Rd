@@ -12,23 +12,33 @@ tsaggregates(
 )
 }
 \arguments{
-\item{y}{Univariate time series of class \code{ts}.}
+\item{y}{Univariate time series. If it is not a \code{ts} object, it is treated
+as a time series with frequency \code{m}.}
 
-\item{m}{Integer seasonal period}
+\item{m}{Integer seasonal period. Defaults to \code{frequency(y)}, and must equal
+it when \code{y} is a \code{ts} object.}
 
 \item{align}{Indicates how the aggregates are to be aligned:
 either with the \code{start} of the series or the \code{end} of the series.
 For forecasting purposes, it should be set to \code{end}.}
 
-\item{aggregatelist}{User-selected list of aggregates to consider.}
+\item{aggregatelist}{Optional vector of the orders of aggregation \code{k} to
+compute, such as \code{c(1, 3, 12)} for monthly, quarterly and annual series.
+Values that are not factors of \code{m} are ignored. By default, all factors of
+\code{m} are used.}
 }
 \value{
-A list of time series. The first element is the series \code{y},
-followed by series with increasing levels of aggregation. The last
-element is the "annual" series (i.e., the series aggregated over all seasons).
+A list of time series of class \code{tsaggregates}, ordered by
+increasing level of aggregation. The first element is \code{y} itself when 1 is
+among the orders of aggregation, and the last is the "annual" series (the
+series aggregated over all seasons) when \code{m} is among them. Observations
+that do not make up a whole block are dropped, from the start of the series
+if \code{align = "end"} and from the end if \code{align = "start"}.
 }
 \description{
-Produces all temporal aggregations for frequencies greater than 1
+Computes the non-overlapping temporal aggregates of a time series: the sums
+over every block of \code{k} consecutive observations, for each \code{k} that is a
+factor of the seasonal period \code{m}.
 }
 \examples{
 tsaggregates(USAccDeaths)

@@ -20,7 +20,8 @@ thief(
 
 \item{m}{Deprecated. The seasonal period is always taken from \code{frequency(y)}.}
 
-\item{h}{Forecast horizon}
+\item{h}{Forecast horizon, a positive whole number. Defaults to two
+seasonal periods.}
 
 \item{comb}{Combination method of temporal hierarchies, taking one of the following values:
 \itemize{
@@ -45,10 +46,16 @@ thief(
 function must take a time series as the first argument, and the forecast horizon
 as the second argument. It must return an object of class \code{forecast}.}
 
-\item{aggregatelist}{User-selected list of forecast aggregates to consider}
+\item{aggregatelist}{Optional vector of the orders of temporal aggregation
+to use, as in \code{\link[=tsaggregates]{tsaggregates()}}. It must include 1 (the series itself) and
+\code{frequency(y)} (the annual series). By default, all factors of
+\code{frequency(y)} are used.}
 
 \item{...}{Arguments to be passed to the time series modelling function
-(such as \code{ets} or \code{auto.arima}), or to \code{forecastfunction}.}
+(such as \code{ets} or \code{auto.arima}), or to \code{forecastfunction}. They are used at
+every level of aggregation, so they must suit both seasonal and
+non-seasonal series: for example, \code{model = "AAA"} in \code{\link[forecast:ets]{forecast::ets()}}
+fails for the annual series.}
 }
 \value{
 forecast object. It contains the reconciled point forecasts (\code{mean}),

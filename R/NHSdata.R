@@ -3,11 +3,22 @@
 #' Weekly demand of Accident & Emergency departments in the UK,
 #' from 7 November 2010 to 7 June 2015.
 #'
-#' @docType data
+#' @format A multiple time series (class `mts`) of 240 weekly observations
+#' (frequency 52) on 13 series, in thousands:
+#' \describe{
+#'   \item{Columns 1--4}{A&E attendances at Type 1 (major A&E), Type 2
+#'   (single specialty) and Type 3 (other A&E and minor injury unit)
+#'   departments, and in total.}
+#'   \item{Columns 5--8}{The same attendances, counting only those who
+#'   spent more than 4 hours in A&E.}
+#'   \item{Columns 9--12}{Emergency admissions via Type 1 A&E, via all A&E,
+#'   other emergency admissions (not via A&E), and total emergency
+#'   admissions.}
+#'   \item{Column 13}{Number of patients spending more than 4 hours from the
+#'   decision to admit to admission.}
+#' }
 #'
-#' @usage AEdemand
-#'
-#' @format An object of class `ts`.
+#' @source NHS England, A&E Attendances and Emergency Admissions statistics.
 #'
 #' @keywords datasets
 #'

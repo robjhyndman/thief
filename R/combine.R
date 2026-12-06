@@ -18,7 +18,7 @@
 #'
 #' @param mse A vector of one-step MSE values corresponding to each of the forecast series.
 #' @param residuals List of residuals corresponding to each of the forecast models.
-#' Each element must be a time series of residuals. If `forecast` contains a list of
+#' Each element must be a time series of residuals. If `forecasts` contains a list of
 #' forecast objects, then the residuals will be extracted automatically and this argument
 #' is not needed. However, it will be used if not `NULL`.
 #' @param returnall If `TRUE`, a list of time series corresponding to the first argument
@@ -27,7 +27,8 @@
 #' frequencies of `forecasts`.
 #'
 #' @return
-#'   List of reconciled forecasts in the same format as `forecast`.
+#'   List of reconciled forecasts in the same format as `forecasts`, ordered
+#'   from the most disaggregated to the most aggregated series.
 #' If `returnall==FALSE`, only the most disaggregated series is returned.
 #' @references Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and
 #' Petropoulos, F. (2017) Forecasting with temporal hierarchies.

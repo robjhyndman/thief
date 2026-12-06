@@ -32,7 +32,7 @@ where k is the same across all series.}
 \item{mse}{A vector of one-step MSE values corresponding to each of the forecast series.}
 
 \item{residuals}{List of residuals corresponding to each of the forecast models.
-Each element must be a time series of residuals. If \code{forecast} contains a list of
+Each element must be a time series of residuals. If \code{forecasts} contains a list of
 forecast objects, then the residuals will be extracted automatically and this argument
 is not needed. However, it will be used if not \code{NULL}.}
 
@@ -43,7 +43,8 @@ is returned, but now reconciled. Otherwise, only the most disaggregated series i
 frequencies of \code{forecasts}.}
 }
 \value{
-List of reconciled forecasts in the same format as \code{forecast}.
+List of reconciled forecasts in the same format as \code{forecasts}, ordered
+from the most disaggregated to the most aggregated series.
 If \code{returnall==FALSE}, only the most disaggregated series is returned.
 }
 \description{

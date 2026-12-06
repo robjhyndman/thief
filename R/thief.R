@@ -5,7 +5,8 @@
 #'
 #' @param y        Time series input. The seasonal period is `frequency(y)`.
 #' @param m        Deprecated. The seasonal period is always taken from `frequency(y)`.
-#' @param h        Forecast horizon
+#' @param h        Forecast horizon, a positive whole number. Defaults to two
+#' seasonal periods.
 #' @param comb     Combination method of temporal hierarchies, taking one of the following values:
 #'
 #' * `"struc"`: Structural scaling - weights from temporal hierarchy
@@ -26,9 +27,15 @@
 #' @param forecastfunction User-defined function to be used instead of `usemodel`. The
 #' function must take a time series as the first argument, and the forecast horizon
 #' as the second argument. It must return an object of class `forecast`.
-#' @param aggregatelist User-selected list of forecast aggregates to consider
+#' @param aggregatelist Optional vector of the orders of temporal aggregation
+#' to use, as in [tsaggregates()]. It must include 1 (the series itself) and
+#' `frequency(y)` (the annual series). By default, all factors of
+#' `frequency(y)` are used.
 #' @param ...   Arguments to be passed to the time series modelling function
-#' (such as `ets` or `auto.arima`), or to `forecastfunction`.
+#' (such as `ets` or `auto.arima`), or to `forecastfunction`. They are used at
+#' every level of aggregation, so they must suit both seasonal and
+#' non-seasonal series: for example, `model = "AAA"` in [forecast::ets()]
+#' fails for the annual series.
 #'
 #' @details This function computes the temporal aggregates of `y` using
 #' [tsaggregates()], then calculates all forecasts using the model function

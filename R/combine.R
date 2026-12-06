@@ -95,7 +95,13 @@ reconcilethief <- function(
     returnclass <- "ts"
   }
 
+  if (comb == "mse" && length(mse) != length(forecasts)) {
+    stop("mse must have one value per forecast series", call. = FALSE)
+  }
   if (!is.null(residuals)) {
+    if (length(residuals) != length(forecasts)) {
+      stop("residuals must have one series per forecast series", call. = FALSE)
+    }
     # Discard partial years at start of residual series
     for (i in seq_along(residuals)) {
       if (is.ts(residuals[[i]])) {
@@ -112,10 +118,22 @@ reconcilethief <- function(
 
   # Find seasonal periods
   freq <- vapply(forecasts, frequency, numeric(1))
+  if (length(freq) < 2L) {
+    stop("Reconciliation needs at least two levels of aggregation", call. = FALSE)
+  }
   if (min(freq) != 1L) {
     stop("Minimum seasonal period should be 1", call. = FALSE)
   }
+  if (anyDuplicated(freq)) {
+    stop("Each forecast series must have a different frequency", call. = FALSE)
+  }
   m <- max(freq)
+  if (any(abs(m / freq - round(m / freq)) > 1e-8)) {
+    stop(
+      "The frequency of each forecast series must divide the largest frequency",
+      call. = FALSE
+    )
+  }
   # Put in order
   k <- rev(order(freq))
   forecasts <- forecasts[k]

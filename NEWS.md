@@ -10,6 +10,7 @@
 - `reconcilethief()` now returns the same aggregation levels as its input when the forecasts cover only some levels.
   Its `aggregatelist` argument is deprecated, as the levels are taken from the frequencies of the forecasts.
 - `comb = "mse"` now weights each level correctly when only some aggregation levels are used
+- `reconcilethief()` now checks that `mse` and `residuals` have one element per forecast series, and that the forecast frequencies are distinct and divide the largest one, giving clear errors instead of all-`NA` forecasts or cryptic messages
 - `comb = "sam"` now gives an error, rather than unreliable forecasts, when there are too few periods of residuals to estimate the covariance matrix
 - `reconcilethief()` now uses residuals on the original scale, so GLS reconciliation of Box-Cox models is correct
 - `reconcilethief()` now discards partial years from residuals passed in the `residuals` argument, as it already did for residuals taken from forecast objects

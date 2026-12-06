@@ -88,7 +88,7 @@ test_that("reconcilethief validates input", {
   fc <- lapply(make_fc(), function(f) f$mean)
   expect_error(reconcilethief(fc[-length(fc)]), "Minimum seasonal period")
   bad <- fc
-  bad[[1]] <- bad[[1]][1:6]
+  bad[[1]] <- ts(bad[[1]][1:6], frequency = 12)
   expect_error(reconcilethief(bad), "same equivalent lengths")
   expect_error(reconcilethief(fc, comb = "shr"), "GLS needs residuals")
   expect_error(reconcilethief(fc, comb = "foo"), "should be one of")
@@ -175,4 +175,38 @@ test_that("reconcilethief trims user-supplied residuals to whole years", {
   res <- lapply(fc, function(f) f$x - f$fitted)
   expect_no_warning(rec <- reconcilethief(fc, comb = "shr", residuals = res))
   expect_equal(rec, reconcilethief(fc, comb = "shr"))
+})
+
+test_that("reconcilethief checks the lengths of mse and residuals", {
+  fc <- make_fc()
+  expect_error(
+    reconcilethief(fc, comb = "mse", mse = 1:2),
+    "mse must have one value per forecast series"
+  )
+  res <- lapply(fc, residuals)
+  expect_error(
+    reconcilethief(fc, comb = "shr", residuals = res[-1]),
+    "residuals must have one series per forecast series"
+  )
+})
+
+test_that("reconcilethief validates the frequencies of the forecasts", {
+  expect_error(
+    reconcilethief(list(ts(1:3))),
+    "at least two levels"
+  )
+  expect_error(
+    reconcilethief(
+      list(ts(1:12, frequency = 12), ts(1:5, frequency = 5), ts(1)),
+      comb = "ols"
+    ),
+    "divide"
+  )
+  expect_error(
+    reconcilethief(
+      list(ts(1:12, frequency = 12), ts(1:12, frequency = 12), ts(1)),
+      comb = "ols"
+    ),
+    "different frequency"
+  )
 })

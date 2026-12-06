@@ -41,11 +41,24 @@ test_that("reconcilethief makes forecasts coherent across all combinations", {
 
 test_that("reconcilethief GLS combinations give coherent forecasts", {
   set.seed(1)
-  fc <- make_fc(ts(rnorm(240, 100), frequency = 12))
+  # Quarterly data: 7 series in the hierarchy and 20 years of residuals
+  y <- ts(rnorm(80, 100), frequency = 4)
+  fc <- lapply(tsaggregates(y), function(x) {
+    forecast::forecast(forecast::ets(x), h = frequency(x))
+  })
   for (comb in c("shr", "sam")) {
-    rec <- suppressWarnings(reconcilethief(fc, comb = comb))
-    expect_equal(sum(rec[[3]]$mean), sum(rec[[1]]$mean))
+    rec <- reconcilethief(fc, comb = comb)
+    expect_equal(sum(rec[[2]]$mean), sum(rec[[1]]$mean))
+    expect_equal(as.numeric(rec[[3]]$mean), sum(rec[[1]]$mean))
   }
+})
+
+test_that("comb = 'sam' errors when the sample covariance is singular", {
+  set.seed(1)
+  # Monthly data: 28 series but only 20 years of residuals
+  fc <- make_fc(ts(rnorm(240, 100), frequency = 12))
+  expect_error(reconcilethief(fc, comb = "sam"), "Use comb = \"shr\"")
+  expect_no_error(reconcilethief(fc, comb = "shr"))
 })
 
 test_that("reconcilethief bottom-up keeps the bottom forecasts", {

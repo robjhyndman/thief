@@ -181,6 +181,18 @@ reconcilethief <- function(
       # Drop periods with missing residuals (e.g., first obs of naive fits)
       rmat <- t(rmat)
       rmat <- rmat[stats::complete.cases(rmat), , drop = FALSE]
+      # The sample covariance is singular unless there are more complete
+      # periods of residuals than series in the hierarchy
+      if (comb == "sam" && nrow(rmat) <= ncol(rmat)) {
+        stop(
+          "comb = \"sam\" needs more complete periods of residuals (",
+          nrow(rmat),
+          ") than series in the hierarchy (",
+          ncol(rmat),
+          "). Use comb = \"shr\" instead.",
+          call. = FALSE
+        )
+      }
       bts <- hts::MinT(
         t(fmat),
         groups = grps,

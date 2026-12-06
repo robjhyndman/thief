@@ -114,3 +114,9 @@ test_that("thief handles a forecastfunction returning a single-level lower vecto
   expect_no_error(z <- thief(USAccDeaths, h = 12, forecastfunction = f80))
   expect_length(z$mean, 12)
 })
+
+test_that("thief validates h", {
+  for (h in list(0, -3, 2.5, NA, c(6, 12), "6")) {
+    expect_error(thief(USAccDeaths, h = h, usemodel = "naive"), "positive whole")
+  }
+})

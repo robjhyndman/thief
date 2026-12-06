@@ -105,6 +105,9 @@ thief <- function(
   if (length(y) < 2 * m) {
     stop("I need at least 2 periods of data")
   }
+  if (!is.numeric(h) || length(h) != 1L || is.na(h) || h < 1 || h != round(h)) {
+    stop("h must be a positive whole number")
+  }
 
   # Check validity of aggregatelist argument
   if (!is.null(aggregatelist)) {

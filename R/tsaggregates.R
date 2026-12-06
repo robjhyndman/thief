@@ -37,6 +37,12 @@ tsaggregates <- function(
     stop("m must be a positive whole number", call. = FALSE)
   }
   m <- as.integer(round(m))
+  if (is.ts(y) && abs(frequency(y) - m) > 1e-8) {
+    stop(
+      "m must equal frequency(y) when y is a ts. To use a different seasonal period, set the frequency of y using ts()",
+      call. = FALSE
+    )
+  }
 
   # Find all factors of m
   mout <- seq_len(m)

@@ -65,3 +65,8 @@ test_that("tsaggregates with only the original period returns the series", {
   expect_length(agg, 1)
   expect_equal(agg[[1]], USAccDeaths)
 })
+
+test_that("tsaggregates errors when m differs from the frequency of a ts", {
+  expect_error(tsaggregates(USAccDeaths, m = 4), "must equal frequency")
+  expect_no_error(tsaggregates(USAccDeaths, m = 12))
+})

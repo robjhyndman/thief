@@ -37,7 +37,7 @@ plot.tsaggregates <- function(x, series = "all", ...) {
   do.call(plot.ts, args)
 }
 
-#' @importFrom ggplot2 autoplot
+#' @importFrom forecast autoplot
 #' @rdname plot.tsaggregates
 #' @method autoplot tsaggregates
 #' @export
@@ -57,7 +57,7 @@ autoplot.tsaggregates <- function(object, series = "all", ...) {
       args$ylab <- ""
     }
   }
-  do.call(ggplot2::autoplot, args)
+  do.call(autoplot, args)
 }
 
 #' @importFrom stats approx frequency is.ts time ts tsp "tsp<-"

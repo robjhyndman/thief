@@ -10,10 +10,10 @@ Depends:
     forecast (>= 8.0)
 Imports:
     hts,
-    ggplot2,
     stats,
     utils
 Suggests:
+    ggplot2,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 LazyData: true

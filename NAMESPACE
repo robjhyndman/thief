@@ -6,7 +6,7 @@ export(reconcilethief)
 export(thief)
 export(tsaggregates)
 import(forecast)
-importFrom(ggplot2,autoplot)
+importFrom(forecast,autoplot)
 importFrom(graphics,plot)
 importFrom(stats,
   "tsp<-",

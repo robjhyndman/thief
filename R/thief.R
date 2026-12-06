@@ -43,6 +43,12 @@
 #' forecasts using [reconcilethief()]. The reconciled forecasts of `y`
 #' are returned.
 #'
+#' [forecast::ets()] cannot model seasonal periods greater than 24. With the
+#' default `usemodel = "ets"`, any level with a higher frequency (such as the
+#' weekly and fortnightly levels of weekly data) is modelled without
+#' seasonality, with a warning. Use `usemodel = "arima"` or a
+#' `forecastfunction` such as [forecast::stlf()] to model that seasonality.
+#'
 #' @return
 #'   forecast object. It contains the reconciled point forecasts (`mean`),
 #'   fitted values and residuals, but no prediction intervals.

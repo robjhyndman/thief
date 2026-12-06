@@ -71,6 +71,12 @@ This function computes the temporal aggregates of \code{y} using
 specified by \code{usemodel} or \code{forecastfunction}, and finally reconciles the
 forecasts using \code{\link[=reconcilethief]{reconcilethief()}}. The reconciled forecasts of \code{y}
 are returned.
+
+\code{\link[forecast:ets]{forecast::ets()}} cannot model seasonal periods greater than 24. With the
+default \code{usemodel = "ets"}, any level with a higher frequency (such as the
+weekly and fortnightly levels of weekly data) is modelled without
+seasonality, with a warning. Use \code{usemodel = "arima"} or a
+\code{forecastfunction} such as \code{\link[forecast:stlf]{forecast::stlf()}} to model that seasonality.
 }
 \examples{
 \donttest{

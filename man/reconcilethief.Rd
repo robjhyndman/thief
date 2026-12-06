@@ -39,7 +39,8 @@ is not needed. However, it will be used if not \code{NULL}.}
 \item{returnall}{If \code{TRUE}, a list of time series corresponding to the first argument
 is returned, but now reconciled. Otherwise, only the most disaggregated series is returned.}
 
-\item{aggregatelist}{(optional) User-selected list of forecast aggregates to consider}
+\item{aggregatelist}{Deprecated. The aggregation levels are taken from the
+frequencies of \code{forecasts}.}
 }
 \value{
 List of reconciled forecasts in the same format as \code{forecast}.

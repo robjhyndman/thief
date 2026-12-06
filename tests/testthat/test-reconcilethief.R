@@ -99,3 +99,28 @@ test_that("reconcilethief gives a clear error when comb = 'mse' has no mse", {
     "needs the mse argument"
   )
 })
+
+test_that("reconcilethief returns the input levels when only some are used", {
+  fc <- lapply(
+    tsaggregates(USAccDeaths, aggregatelist = c(1, 3, 12)),
+    function(x) forecast::forecast(forecast::ets(x), h = frequency(x))
+  )
+  expect_no_warning(rec <- reconcilethief(fc))
+  expect_length(rec, 3)
+  expect_equal(
+    vapply(rec, function(f) length(f$mean), integer(1)),
+    c(12L, 4L, 1L),
+    ignore_attr = TRUE
+  )
+  expect_equal(sum(rec[[2]]$mean), sum(rec[[1]]$mean))
+  expect_equal(as.numeric(rec[[3]]$mean), sum(rec[[1]]$mean))
+})
+
+test_that("the aggregatelist argument of reconcilethief is deprecated", {
+  fc <- lapply(make_fc(), function(f) f$mean)
+  expect_warning(
+    rec <- reconcilethief(fc, aggregatelist = c(1, 2, 3, 4, 6, 12)),
+    "deprecated"
+  )
+  expect_equal(rec, reconcilethief(fc))
+})

@@ -23,7 +23,8 @@
 #' is not needed. However, it will be used if not `NULL`.
 #' @param returnall If `TRUE`, a list of time series corresponding to the first argument
 #' is returned, but now reconciled. Otherwise, only the most disaggregated series is returned.
-#' @param aggregatelist (optional) User-selected list of forecast aggregates to consider
+#' @param aggregatelist Deprecated. The aggregation levels are taken from the
+#' frequencies of `forecasts`.
 #'
 #' @return
 #'   List of reconciled forecasts in the same format as `forecast`.
@@ -62,6 +63,11 @@ reconcilethief <- function(
   aggregatelist = NULL
 ) {
   comb <- match.arg(comb)
+  if (!is.null(aggregatelist)) {
+    .Deprecated(
+      msg = "The aggregatelist argument of reconcilethief() is deprecated and ignored. The aggregation levels are taken from the frequencies of the forecasts."
+    )
+  }
   if (comb == "mse" && is.null(mse)) {
     stop("comb = \"mse\" needs the mse argument")
   }
@@ -189,6 +195,8 @@ reconcilethief <- function(
   }
 
   # Now figure out what to return
+  # Aggregate the reconciled series to the same levels as the input
+  aggregatelist <- m / freq
   if (returnclass == "ts") {
     # Just return time series
     if (!returnall) {

@@ -134,16 +134,14 @@ thief <- function(
     comb,
     frc$mse,
     frc$residuals,
-    returnall = FALSE,
-    aggregatelist = aggregatelist
+    returnall = FALSE
   )
   fits <- reconcilethief(
     frc$fitted,
     comb,
     frc$mse,
     frc$residuals,
-    returnall = FALSE,
-    aggregatelist = aggregatelist
+    returnall = FALSE
   )
   # Pad fits to same length as data
   fits <- ts(c(rep(NA, length(y) - length(fits)), fits))

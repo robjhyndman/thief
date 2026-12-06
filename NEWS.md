@@ -7,6 +7,15 @@
 - `reconcilethief()` now gives correct results when the forecasts are not ordered from finest to coarsest
 - `plot()` and `autoplot()` of a `tsaggregates` object no longer show length-1 aggregates as zero
 - `tsaggregates()` now aggregates the first series when `aggregatelist` omits 1, and gives an error for an invalid `m`
+- `reconcilethief()` now returns the same aggregation levels as its input when the forecasts cover only some levels.
+  Its `aggregatelist` argument is deprecated, as the levels are taken from the frequencies of the forecasts.
+- `comb = "mse"` now weights each level correctly when only some aggregation levels are used
+- `comb = "sam"` now gives an error, rather than unreliable forecasts, when there are too few periods of residuals to estimate the covariance matrix
+- `reconcilethief()` now uses residuals on the original scale, so GLS reconciliation of Box-Cox models is correct
+- `thief()` now checks that `h` is a positive whole number, records the series name, and labels forecasts from an anonymous `forecastfunction` as `"THieF-CUSTOM"`
+- `tsaggregates()` now returns a `ts` as the first element when `y` is not a `ts`
+- ggplot2 moved from Imports to Suggests
+- Replaced Travis CI with GitHub Actions
 
 # thief 0.3
 

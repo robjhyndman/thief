@@ -124,3 +124,18 @@ test_that("the aggregatelist argument of reconcilethief is deprecated", {
   )
   expect_equal(rec, reconcilethief(fc))
 })
+
+test_that("comb = 'mse' weights each level by its own mse with a subset of levels", {
+  fc <- lapply(
+    tsaggregates(USAccDeaths, aggregatelist = c(1, 3, 12)),
+    function(x) forecast::forecast(forecast::ets(x), h = frequency(x))
+  )
+  mse <- c(1, 1e6, 1e6)
+  expect_no_warning(rec <- reconcilethief(fc, comb = "mse", mse = mse))
+  # A tiny bottom-level mse means the bottom forecasts barely change
+  expect_equal(
+    as.numeric(rec[[1]]$mean),
+    as.numeric(fc[[1]]$mean),
+    tolerance = 1e-4
+  )
+})

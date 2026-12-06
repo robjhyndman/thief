@@ -159,7 +159,7 @@ reconcilethief <- function(
       } else if (comb == "ols") {
         weights <- NULL
       } else if (comb == "mse") {
-        weights <- 1 / rep(rev(mse), rev(unsum))
+        weights <- 1 / rep(rev(mse), rev(freq))
       }
       bts <- hts::combinef(
         t(fmat),

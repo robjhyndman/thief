@@ -81,7 +81,7 @@ reconcilethief <- function(
     if (is.null(residuals)) {
       residuals <- list()
       for (i in seq_along(forecasts)) {
-        residuals[[i]] <- residuals(forecasts[[i]])
+        residuals[[i]] <- residuals(forecasts[[i]], type = "response")
       }
       # Discard partial years at start of residual series
       for (i in seq_along(residuals)) {

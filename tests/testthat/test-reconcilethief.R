@@ -152,3 +152,15 @@ test_that("comb = 'mse' weights each level by its own mse with a subset of level
     tolerance = 1e-4
   )
 })
+
+test_that("reconcilethief uses residuals on the original scale", {
+  # With a Box-Cox transformation, innovation residuals are on the log scale
+  fc <- lapply(tsaggregates(USAccDeaths), function(x) {
+    forecast::forecast(forecast::ets(x, lambda = 0), h = frequency(x))
+  })
+  response <- lapply(fc, function(f) f$x - f$fitted)
+  expect_equal(
+    reconcilethief(fc, comb = "shr"),
+    reconcilethief(fc, comb = "shr", residuals = response)
+  )
+})

@@ -228,12 +228,20 @@ reconcilethief <- function(
   # Now figure out what to return
   # Aggregate the reconciled series to the same levels as the input
   aggregatelist <- m / freq
+  if (returnall) {
+    allts <- tsaggregates(bts, aggregatelist = aggregatelist)
+    # Keep the input time attributes, which can differ from the aggregates
+    # computed here by rounding error
+    for (i in seq_along(allts)) {
+      tsp(allts[[i]]) <- tsp(forecasts[[i]])
+    }
+  }
   if (returnclass == "ts") {
     # Just return time series
     if (!returnall) {
       return(bts)
     } else {
-      return(tsaggregates(bts, aggregatelist = aggregatelist))
+      return(allts)
     }
   } else {
     # return forecast objects
@@ -246,7 +254,6 @@ reconcilethief <- function(
       }
       return(origf[[1]])
     } else {
-      allts <- tsaggregates(bts, aggregatelist = aggregatelist)
       for (i in seq_along(origf)) {
         adj <- as.numeric(allts[[i]]) - as.numeric(origf[[i]]$mean)
         origf[[i]]$mean <- allts[[i]]

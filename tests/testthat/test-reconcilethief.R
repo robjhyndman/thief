@@ -210,3 +210,20 @@ test_that("reconcilethief validates the frequencies of the forecasts", {
     "different frequency"
   )
 })
+
+test_that("reconciled forecasts keep the time attributes of the input", {
+  set.seed(1)
+  y <- ts(rnorm(101) + 10, start = c(1990, 1), frequency = 12)
+  fc <- lapply(tsaggregates(y), function(x) {
+    forecast::forecast(forecast::ets(x), h = frequency(x))
+  })
+  rec <- reconcilethief(fc)
+  for (i in seq_along(rec)) {
+    expect_identical(tsp(rec[[i]]$mean), tsp(fc[[i]]$mean))
+    expect_identical(tsp(rec[[i]]$mean), tsp(rec[[i]]$lower))
+  }
+  rects <- reconcilethief(lapply(fc, `[[`, "mean"))
+  for (i in seq_along(rects)) {
+    expect_identical(tsp(rects[[i]]), tsp(fc[[i]]$mean))
+  }
+})

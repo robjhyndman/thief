@@ -1,6 +1,7 @@
 # thief (development version)
 
 - Fixed warning and incorrect prediction intervals in `reconcilethief()` when the forecast horizon is one period at the annual level (#19)
+- Reconciled forecasts from `reconcilethief()` keep the time attributes of the input forecasts, so the mean and prediction intervals line up exactly
 - Deprecated the `m` argument of `thief()`.
   The seasonal period is taken from `frequency(y)`.
 - `thief()` with `comb = "shr"` or `"sam"` now works with naive and snaive models

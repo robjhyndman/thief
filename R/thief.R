@@ -68,7 +68,7 @@
 #' plot(z)
 #' }
 #' @export
-#' @import forecast
+#' @importFrom stats fitted
 #' @author Rob J Hyndman and Nikolaos Kourentzes
 
 thief <- function(

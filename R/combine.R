@@ -56,6 +56,8 @@
 #'   lines(fc[[i]]$mean, col = "red")
 #' }
 #' @export
+#' @importFrom forecast is.constant
+#' @importFrom stats residuals
 #' @author Rob J Hyndman
 
 reconcilethief <- function(

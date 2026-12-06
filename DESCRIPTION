@@ -9,6 +9,7 @@ Depends:
     R (>= 3.0.2),
     forecast (>= 8.0)
 Imports:
+    graphics,
     hts,
     stats,
     utils

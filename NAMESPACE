@@ -5,15 +5,19 @@ S3method(plot,tsaggregates)
 export(reconcilethief)
 export(thief)
 export(tsaggregates)
-import(forecast)
-importFrom(forecast,autoplot)
+importFrom(forecast,
+  autoplot,
+  is.constant
+)
 importFrom(graphics,plot)
 importFrom(stats,
   "tsp<-",
   approx,
+  fitted,
   frequency,
   is.ts,
   plot.ts,
+  residuals,
   time,
   ts,
   tsp

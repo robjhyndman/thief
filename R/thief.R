@@ -74,7 +74,15 @@ thief <- function(
   if (is.null(forecastfunction)) {
     usemodel <- match.arg(usemodel)
   } else {
-    usemodel <- deparse(substitute(forecastfunction))
+    # Label the method by the function's name, if it has one
+    ff <- substitute(forecastfunction)
+    usemodel <- if (
+      is.name(ff) || (is.call(ff) && identical(ff[[1]], quote(`::`)))
+    ) {
+      deparse(ff)
+    } else {
+      "custom"
+    }
   }
 
   # Check input is a univariate time series

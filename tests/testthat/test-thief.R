@@ -52,6 +52,10 @@ test_that("thief accepts a user-supplied forecast function and aggregatelist", {
   z <- thief(USAccDeaths, h = 12, forecastfunction = fnaive)
   expect_s3_class(z, "forecast")
   expect_equal(z$method, "THieF-FNAIVE")
+  z <- thief(USAccDeaths, h = 12, forecastfunction = function(y, h) {
+    naive(y, h = h)
+  })
+  expect_equal(z$method, "THieF-CUSTOM")
   z2 <- thief(
     USAccDeaths,
     h = 12,
@@ -117,6 +121,9 @@ test_that("thief handles a forecastfunction returning a single-level lower vecto
 
 test_that("thief validates h", {
   for (h in list(0, -3, 2.5, NA, c(6, 12), "6")) {
-    expect_error(thief(USAccDeaths, h = h, usemodel = "naive"), "positive whole")
+    expect_error(
+      thief(USAccDeaths, h = h, usemodel = "naive"),
+      "positive whole"
+    )
   }
 })

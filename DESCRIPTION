@@ -6,7 +6,7 @@ Description: Methods and tools for generating forecasts at different temporal
     Athanasopoulos, Hyndman, Kourentzes and Petropoulos (2017)
     <doi:10.1016/j.ejor.2017.02.046>.
 Depends:
-    R (>= 3.0.2),
+    R (>= 3.5.0),
     forecast (>= 8.0)
 Imports:
     graphics,

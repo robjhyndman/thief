@@ -66,7 +66,7 @@ forecasts using \code{\link[=reconcilethief]{reconcilethief()}}. The reconciled 
 are returned.
 }
 \examples{
-\dontrun{
+\donttest{
 
 # Select ARIMA models for all series using auto.arima()
 z <- thief(AEdemand[, 12], usemodel = "arima")

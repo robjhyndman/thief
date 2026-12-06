@@ -24,7 +24,7 @@ autoplot(AEdemand, xlab = "Year", ylab = "Demand ('000)") +
   ) +
   guides(colour = guide_legend(ncol = 2))
 
-\dontrun{
+\donttest{
 
 # Demonstration of the adjustment of all temporal aggregates
 # using Total Emergency Admissions
@@ -53,7 +53,7 @@ for (i in 6:1)
   ylim <- range(base[[i]]$mean, base[[i]]$x, reconciled[[i]]$mean)
   plot(base[[i]],
     main = main[i], fcol = "white",
-    plot.conf = FALSE, ylim = ylim, xlim = c(2010.5, 2017.5)
+    PI = FALSE, ylim = ylim, xlim = c(2010.5, 2017.5)
   )
   polygon(c(2015.45, 2020, 2020, 2015.45),
     c(0, 0, 1e5, 1e5),

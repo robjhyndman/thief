@@ -47,7 +47,7 @@
 #' @seealso [reconcilethief()]
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #'
 #' # Select ARIMA models for all series using auto.arima()
 #' z <- thief(AEdemand[, 12], usemodel = "arima")

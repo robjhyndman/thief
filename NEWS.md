@@ -16,7 +16,7 @@
 - `reconcilethief()` now uses residuals on the original scale, so GLS reconciliation of Box-Cox models is correct
 - `reconcilethief()` now discards partial years from residuals passed in the `residuals` argument, as it already did for residuals taken from forecast objects
 - `thief()` gives a clear error when `frequency(y)` is not a whole number
-- `thief()` now checks that `h` is a positive whole number, records the series name, and labels forecasts from an anonymous `forecastfunction` as `"THieF-CUSTOM"`
+- `thief()` now checks that `h` is a positive whole number, records the series name, labels forecasts from an anonymous `forecastfunction` as `"THieF-CUSTOM"`, and drops the package prefix from the label for a function such as `forecast::naive`
 - `tsaggregates()` now returns a `ts` as the first element when `y` is not a `ts`
 - `tsaggregates()` now gives an error when `m` differs from the frequency of a `ts` input, rather than returning inconsistent aggregates
 - ggplot2 moved from Imports to Suggests

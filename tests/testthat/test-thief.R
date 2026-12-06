@@ -53,6 +53,8 @@ test_that("thief accepts a user-supplied forecast function and aggregatelist", {
   z <- thief(USAccDeaths, h = 12, forecastfunction = fnaive)
   expect_s3_class(z, "forecast")
   expect_equal(z$method, "THieF-FNAIVE")
+  z <- thief(USAccDeaths, h = 12, forecastfunction = forecast::naive)
+  expect_equal(z$method, "THieF-NAIVE")
   z <- thief(USAccDeaths, h = 12, forecastfunction = function(y, h) {
     naive(y, h = h)
   })

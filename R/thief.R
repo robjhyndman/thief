@@ -86,11 +86,12 @@ thief <- function(
   if (is.null(forecastfunction)) {
     usemodel <- match.arg(usemodel)
   } else {
-    # Label the method by the function's name, if it has one
+    # Label the method by the function's name, without any package prefix
     ff <- substitute(forecastfunction)
-    usemodel <- if (
-      is.name(ff) || (is.call(ff) && identical(ff[[1]], quote(`::`)))
-    ) {
+    if (is.call(ff) && identical(ff[[1]], quote(`::`))) {
+      ff <- ff[[3]]
+    }
+    usemodel <- if (is.name(ff)) {
       deparse(ff)
     } else {
       "custom"

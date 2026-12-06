@@ -43,7 +43,8 @@ base[[6]] <- forecast(auto.arima(totalagg[[6]]), h = 2)
 # Reconciled forecasts
 reconciled <- reconcilethief(base)
 
-main <- paste0(names(totalagg), " (k=", 52 / sapply(reconciled, frequency), ")")
+k <- 52 / vapply(reconciled, function(f) frequency(f$mean), numeric(1))
+main <- paste0(names(totalagg), " (k=", k, ")")
 par(mfrow = c(2, 3))
 for (i in 6:1) {
   ylim <- range(base[[i]]$mean, base[[i]]$x, reconciled[[i]]$mean)

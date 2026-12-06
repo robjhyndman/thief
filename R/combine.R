@@ -107,7 +107,7 @@ reconcilethief <- function(
   }
 
   # Find seasonal periods
-  freq <- unlist(lapply(forecasts, frequency))
+  freq <- vapply(forecasts, frequency, numeric(1))
   if (min(freq) != 1L) {
     stop("Minimum seasonal period should be 1", call. = FALSE)
   }
@@ -128,7 +128,7 @@ reconcilethief <- function(
   }
 
   # Check series each have same equivalent lengths.
-  lengths <- unlist(lapply(forecasts, length))
+  lengths <- vapply(forecasts, length, integer(1))
   if (!is.constant(lengths / freq)) {
     stop("Forecast series must have the same equivalent lengths", call. = FALSE)
   }

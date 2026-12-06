@@ -123,6 +123,7 @@ tsaggregates <- function(
     names(y.out)[mout == 24L] <- "Daily"
     names(y.out)[mout == 1L] <- "Hourly"
   } else if (m %in% c(48L, 336L, 17520L)) {
+    names(y.out) <- paste0(mout, "-Half-hourly")
     j <- mout %% 2L == 0L
     names(y.out)[j] <- paste0(mout[j] / 2L, "-Hourly")
     j <- mout %% 48L == 0L

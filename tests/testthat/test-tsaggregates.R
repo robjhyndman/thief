@@ -70,3 +70,29 @@ test_that("tsaggregates errors when m differs from the frequency of a ts", {
   expect_error(tsaggregates(USAccDeaths, m = 4), "must equal frequency")
   expect_no_error(tsaggregates(USAccDeaths, m = 12))
 })
+
+test_that("tsaggregates names the aggregates of common seasonal periods", {
+  agg_names <- function(m) names(tsaggregates(ts(seq_len(2 * m), frequency = m)))
+  expect_equal(agg_names(7), c("Daily", "Weekly"))
+  expect_equal(
+    agg_names(24),
+    c(
+      "Hourly", "2-Hourly", "3-Hourly", "4-Hourly", "6-Hourly", "8-Hourly",
+      "12-Hourly", "Daily"
+    )
+  )
+  expect_equal(
+    agg_names(48),
+    c(
+      "Half-hourly", "Hourly", "3-Half-hourly", "2-Hourly", "3-Hourly",
+      "4-Hourly", "6-Hourly", "8-Hourly", "12-Hourly", "Daily"
+    )
+  )
+  expect_equal(
+    agg_names(52),
+    c("Weekly", "2-Weekly", "4-Weekly", "Quarterly", "Biannual", "Annual")
+  )
+  expect_equal(agg_names(168)[c(1, 11, 16)], c("Hourly", "Daily", "Weekly"))
+  expect_equal(agg_names(168)[15], "84-Hourly")
+  expect_false(any(grepl("^Period", agg_names(336))))
+})

@@ -58,11 +58,11 @@ tsaggregates <- function(
   y.out <- vector("list", k)
   # The original series is only an aggregate if period 1 is included
   first <- if (mout[1L] == 1L) 2L else 1L
-  if (first == 2L) {
-    y.out[[1L]] <- y
-  }
   if (!is.ts(y)) {
     y <- ts(y, frequency = m)
+  }
+  if (first == 2L) {
+    y.out[[1L]] <- y
   }
   for (i in seq_len(k)[seq_len(k) >= first]) {
     if (align == "end") {

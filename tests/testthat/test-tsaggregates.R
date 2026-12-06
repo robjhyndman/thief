@@ -34,6 +34,8 @@ test_that("tsaggregates respects aggregatelist", {
 
 test_that("tsaggregates works with a non-ts input and explicit m", {
   agg <- tsaggregates(1:12, m = 4)
+  expect_s3_class(agg[[1]], "ts")
+  expect_equal(frequency(agg[[1]]), 4)
   expect_equal(frequency(agg[[length(agg)]]), 1)
   expect_equal(sum(agg[[length(agg)]]), sum(1:12))
 })

@@ -74,6 +74,7 @@ thief <- function(
   aggregatelist = NULL,
   ...
 ) {
+  series <- deparse(substitute(y), width.cutoff = 500L)[1L]
   comb <- match.arg(comb)
   if (is.null(forecastfunction)) {
     usemodel <- match.arg(usemodel)
@@ -169,7 +170,13 @@ thief <- function(
 
   # Construct forecast object to return
   out <- structure(
-    list(x = y, mean = bts, fitted = fits, residuals = y - fits),
+    list(
+      x = y,
+      series = series,
+      mean = bts,
+      fitted = fits,
+      residuals = y - fits
+    ),
     class = "forecast"
   )
   out$method <- paste0("THieF-", toupper(usemodel))

@@ -6,6 +6,7 @@ test_that("thief returns a forecast object of the right shape", {
   expect_equal(tsp(z$mean)[1], tsp(USAccDeaths)[2] + 1 / 12)
   expect_equal(frequency(z$mean), 12)
   expect_equal(z$x, USAccDeaths)
+  expect_equal(z$series, "USAccDeaths")
   expect_length(z$fitted, length(USAccDeaths))
   expect_equal(tsp(z$fitted), tsp(USAccDeaths))
   expect_false(anyNA(z$mean))

@@ -163,35 +163,24 @@ reconcilethief <- function(
     # Some combination
     bts <- forecasts[[1]]
   } else {
-    # Set up group matrix for hts
-    # (adjusted to allow consideration of aggregatelist input)
-    nsum <- rev(rep(m / freq, freq))
-    unsum <- unique(nsum)
-    grps <- matrix(0, nrow = length(unsum) - 1, ncol = m)
-    for (i in 1:(length(unsum) - 1)) {
-      mi <- m / unsum[i]
-      grps[i, ] <- rep(1:mi, rep(unsum[i], mi))
-    }
+    # Summing matrix: one row per series in the hierarchy, from the most
+    # aggregated level down to the bottom level, one column per bottom series
+    smat <- summing_matrix(m / rev(freq))
 
-    # Set up matrix of forecasts in right structure
+    # Set up matrix of forecasts in the same structure: one column per year
     nc <- length(forecasts[[1]]) / m
     fmat <- do.call(rbind, lapply(rev(forecasts), matrix, ncol = nc))
 
     # OLS or WLS reconciliation
     if (comb %in% c("struc", "ols", "mse")) {
+      # Variances of the base forecast errors
       if (comb == "struc") {
-        weights <- 1 / nsum
+        w <- Matrix::rowSums(smat)
       } else if (comb == "ols") {
-        weights <- NULL
+        w <- rep(1, nrow(smat))
       } else if (comb == "mse") {
-        weights <- 1 / rep(rev(mse), rev(freq))
+        w <- rep(rev(mse), rev(freq))
       }
-      bts <- hts::combinef(
-        t(fmat),
-        groups = grps,
-        weights = weights,
-        keep = "bottom"
-      )
     } else {
       # GLS reconciliation
       # Set up matrix of residuals in right structure
@@ -215,16 +204,11 @@ reconcilethief <- function(
           call. = FALSE
         )
       }
-      bts <- hts::MinT(
-        t(fmat),
-        groups = grps,
-        residual = rmat,
-        covariance = comb,
-        keep = "bottom"
-      )
+      w <- if (comb == "sam") crossprod(rmat) / nrow(rmat) else shrink_cov(rmat)
     }
+    bts <- reconcile_bottom(fmat, smat, w)
     # Turn resulting reconciled forecasts back into a ts object
-    bts <- ts(c(t(bts)))
+    bts <- ts(c(bts))
     tsp(bts) <- tsp(forecasts[[1]])
   }
 
@@ -268,4 +252,61 @@ reconcilethief <- function(
       return(origf)
     }
   }
+}
+
+# Sparse summing matrix of a temporal hierarchy.
+# k: aggregation orders, from the most aggregated level (k = m) to the
+# bottom level (k = 1). Row j of level k sums bottom series (j-1)k+1, ..., jk.
+summing_matrix <- function(k) {
+  m <- max(k)
+  # Row of each bottom series within each level, one column per level
+  rows <- vapply(k, function(ki) (seq_len(m) - 1L) %/% ki + 1L, numeric(m))
+  offset <- cumsum(c(0, m / k[-length(k)]))
+  Matrix::sparseMatrix(
+    i = c(sweep(rows, 2, offset, "+")),
+    j = rep(seq_len(m), length(k)),
+    x = 1,
+    dims = c(sum(m / k), m)
+  )
+}
+
+# Reconciled bottom level forecasts (S'W^{-1}S)^{-1} S'W^{-1} y.
+# fmat: base forecasts, one row per series in the hierarchy, one column per year
+# smat: sparse summing matrix
+# w: vector of error variances (diagonal W) or error covariance matrix
+reconcile_bottom <- function(fmat, smat, w) {
+  if (is.matrix(w)) {
+    # W is dense, so whiten with its Cholesky factor and solve densely
+    r <- tryCatch(chol(w), error = function(e) {
+      stop(
+        "The residual covariance matrix is not positive definite ",
+        "(for example, because the residuals are themselves coherent). ",
+        "Use comb = \"shr\" or comb = \"struc\" instead.",
+        call. = FALSE
+      )
+    })
+    a <- backsolve(r, as.matrix(smat), transpose = TRUE)
+    z <- backsolve(r, fmat, transpose = TRUE)
+    qr.coef(qr(a), z)
+  } else {
+    # Diagonal W: sparse Cholesky solve of the normal equations
+    a <- Matrix::Diagonal(x = 1 / sqrt(w)) %*% smat
+    z <- fmat / sqrt(w)
+    as.matrix(Matrix::solve(Matrix::crossprod(a), Matrix::crossprod(a, z)))
+  }
+}
+
+# Shrinkage estimate of the residual covariance matrix, shrinking towards
+# its diagonal (Schafer and Strimmer, 2005), with uncentred moments.
+# x: residuals, one row per period, one column per series in the hierarchy
+shrink_cov <- function(x) {
+  n <- nrow(x)
+  covm <- crossprod(x) / n
+  tar <- diag(diag(covm))
+  xs <- scale(x, center = FALSE, scale = sqrt(diag(covm)))
+  v <- (crossprod(xs^2) - crossprod(xs)^2 / n) / (n * (n - 1))
+  diag(v) <- 0
+  d <- (stats::cov2cor(covm) - diag(nrow(covm)))^2
+  lambda <- max(min(sum(v) / sum(d), 1), 0)
+  lambda * tar + (1 - lambda) * covm
 }

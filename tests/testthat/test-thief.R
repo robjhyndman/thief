@@ -37,6 +37,15 @@ test_that("thief works with GLS combinations given enough data", {
   # naive and snaive residuals contain NAs at the start
   for (model in c("ets", "naive", "snaive")) {
     for (comb in c("shr", "sam")) {
+      if (comb == "sam" && model != "ets") {
+        # naive and snaive residuals are linearly dependent across levels,
+        # so their sample covariance matrix is singular
+        expect_error(
+          thief(y, h = 6, comb = comb, usemodel = model),
+          "not positive definite"
+        )
+        next
+      }
       z <- thief(y, h = 6, comb = comb, usemodel = model)
       expect_length(z$mean, 6)
       expect_false(anyNA(z$mean))

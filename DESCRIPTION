@@ -10,7 +10,7 @@ Depends:
     forecast (>= 8.0)
 Imports:
     graphics,
-    hts,
+    Matrix,
     stats,
     utils
 Suggests:

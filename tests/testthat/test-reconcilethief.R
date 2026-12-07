@@ -229,3 +229,73 @@ test_that("reconciled forecasts keep the time attributes of the input", {
     expect_identical(tsp(rects[[i]]), tsp(fc[[i]]$mean))
   }
 })
+
+test_that("summing_matrix sums blocks of bottom series at each level", {
+  s <- as.matrix(summing_matrix(c(4, 2, 1)))
+  expect_equal(
+    s,
+    rbind(
+      c(1, 1, 1, 1),
+      c(1, 1, 0, 0),
+      c(0, 0, 1, 1),
+      diag(4)
+    )
+  )
+})
+
+test_that("reconcilethief gives the GLS projection of the base forecasts", {
+  set.seed(1)
+  # Quarterly data: 7 series in the hierarchy and 20 years of residuals
+  y <- ts(rnorm(80, 100) + 1:80, frequency = 4)
+  fc <- lapply(tsaggregates(y), function(x) {
+    forecast::forecast(forecast::ets(x, model = "AAN"), h = 2 * frequency(x))
+  })
+  s <- as.matrix(summing_matrix(c(4, 2, 1)))
+  yhat <- rbind(
+    matrix(fc[[3]]$mean, ncol = 2),
+    matrix(fc[[2]]$mean, ncol = 2),
+    matrix(fc[[1]]$mean, ncol = 2)
+  )
+  res <- cbind(
+    matrix(residuals(fc[[3]]), byrow = TRUE, ncol = 1),
+    matrix(residuals(fc[[2]]), byrow = TRUE, ncol = 2),
+    matrix(residuals(fc[[1]]), byrow = TRUE, ncol = 4)
+  )
+  mse <- vapply(fc, function(f) mean(residuals(f)^2), numeric(1))
+  wmat <- list(
+    struc = diag(rowSums(s)),
+    ols = diag(7),
+    mse = diag(rep(rev(mse), c(1, 2, 4))),
+    sam = crossprod(res) / nrow(res),
+    shr = shrink_cov(res)
+  )
+  for (comb in names(wmat)) {
+    winv <- solve(wmat[[comb]])
+    bottom <- solve(t(s) %*% winv %*% s, t(s) %*% winv %*% yhat)
+    rec <- reconcilethief(fc, comb = comb, mse = mse)
+    expect_equal(as.numeric(rec[[1]]$mean), c(bottom), info = comb)
+  }
+})
+
+test_that("shrink_cov shrinks the uncentred covariance towards its diagonal", {
+  set.seed(1)
+  x <- matrix(rnorm(60), ncol = 3)
+  covm <- crossprod(x) / 20
+  shr <- shrink_cov(x)
+  # Diagonal is kept and off-diagonal elements are scaled by 1 - lambda
+  expect_equal(diag(shr), diag(covm))
+  ratio <- shr[upper.tri(shr)] / covm[upper.tri(covm)]
+  expect_equal(ratio, rep(ratio[1], 3))
+  expect_true(ratio[1] > 0 && ratio[1] < 1)
+})
+
+test_that("GLS gives a clear error when the residual covariance is singular", {
+  set.seed(42)
+  # Mean models at every level give residuals that are themselves coherent
+  y <- ts(rnorm(80, 100), frequency = 4)
+  fc <- lapply(tsaggregates(y), function(x) {
+    forecast::forecast(forecast::Arima(x, order = c(0, 0, 0)), h = frequency(x))
+  })
+  expect_error(reconcilethief(fc, comb = "sam"), "not positive definite")
+  expect_no_error(reconcilethief(fc, comb = "shr"))
+})

@@ -1,5 +1,8 @@
 # thief (development version)
 
+- Reconciliation is now done internally rather than with the hts package, which is no longer a dependency
+- `comb = "sam"` and `comb = "shr"` now give an error when the residual covariance matrix is singular, rather than unreliable forecasts.
+  This happens when the residuals are linearly dependent across levels, as with naive and seasonal naive models.
 - Fixed warning and incorrect prediction intervals in `reconcilethief()` when the forecast horizon is one period at the annual level (#19)
 - Reconciled forecasts from `reconcilethief()` keep the time attributes of the input forecasts, so the mean and prediction intervals line up exactly
 - Deprecated the `m` argument of `thief()`.

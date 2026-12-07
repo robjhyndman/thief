@@ -17,9 +17,9 @@
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="Temporal Hierarchical Forecasting">
-<meta name="description" content="Methods and tools for generating forecasts at different temporal frequencies using a hierarchical time series approach.">
-<meta property="og:description" content="Methods and tools for generating forecasts at different temporal frequencies using a hierarchical time series approach.">
-<meta property="og:image" content="http://robjhyndman.github.io/thief/logo.png">
+<meta name="description" content="Methods and tools for generating forecasts at different temporal frequencies using a hierarchical time series approach, as described in Athanasopoulos, Hyndman, Kourentzes and Petropoulos (2017) &lt;doi:10.1016/j.ejor.2017.02.046&gt;.">
+<meta property="og:description" content="Methods and tools for generating forecasts at different temporal frequencies using a hierarchical time series approach, as described in Athanasopoulos, Hyndman, Kourentzes and Petropoulos (2017) &lt;doi:10.1016/j.ejor.2017.02.046&gt;.">
+<meta property="og:image" content="https://pkg.robjhyndman.com/thief/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css">
 </head>
 <body>
@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="index.html">thief</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,11 +59,11 @@
 <img src="logo.png" class="logo" alt=""><h1 id="thief-temporal-hierarchical-forecasting-">thief: Temporal HIErarchical Forecasting <a class="anchor" aria-label="anchor" href="#thief-temporal-hierarchical-forecasting-"></a>
 </h1>
 </div>
-<p><a href="https://travis-ci.org/robjhyndman/thief" class="external-link"><img src="https://travis-ci.org/robjhyndman/thief.svg?branch=master" alt="Travis-CI Build Status"></a> <a href="https://cran.r-project.org/package=thief" class="external-link"><img src="http://www.r-pkg.org/badges/version/thief" alt="CRAN_Status_Badge"></a> <a href="https://cran.r-project.org/package=thief" class="external-link"><img src="http://cranlogs.r-pkg.org/badges/thief" alt="Downloads"></a> <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" class="external-link"><img src="https://img.shields.io/badge/licence-GPL--3-blue.svg" alt="Licence"></a></p>
+<p><a href="https://github.com/robjhyndman/thief/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/robjhyndman/thief/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://cran.r-project.org/package=thief" class="external-link"><img src="https://www.r-pkg.org/badges/version/thief" alt="CRAN_Status_Badge"></a> <a href="https://cran.r-project.org/package=thief" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/thief" alt="Downloads"></a> <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" class="external-link"><img src="https://img.shields.io/badge/licence-GPL--3-blue.svg" alt="Licence"></a></p>
 <p>The R package <em>thief</em> provides methods and tools for generating forecasts at different temporal frequencies using a hierarchical time series approach.</p>
 <p>Authors: Rob J Hyndman and Nikolaos Kourentzes</p>
 <p>This package implements the methods described in</p>
-<p><a href="http://robjhyndman.com/publications/temporal-hierarchies/" class="external-link">Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and Petropoulos, F. (2016) Forecasting with temporal hierarchies.</a></p>
+<p>Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and Petropoulos, F. (2017) <a href="https://robjhyndman.com/publications/temporal-hierarchies/" class="external-link">Forecasting with temporal hierarchies</a>. <em>European Journal of Operational Research</em>, <strong>262</strong>(1), 60–74. <a href="https://doi.org/10.1016/j.ejor.2017.02.046" class="external-link">doi:10.1016/j.ejor.2017.02.046</a></p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -78,8 +78,9 @@
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode s"><code class="sourceCode gnuassembler"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>library<span class="op">(</span>thief<span class="op">)</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>thief<span class="op">(</span>USAccDeaths<span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://pkg.robjhyndman.com/thief/">thief</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/thief.html">thief</a></span><span class="op">(</span><span class="va">USAccDeaths</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
@@ -115,9 +116,9 @@
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
 <li>
-<a href="http://robjhyndman.com" class="external-link">Rob Hyndman</a> <br><small class="roles"> Author, maintainer, copyright holder </small>   </li>
+<a href="https://robjhyndman.com" class="external-link">Rob Hyndman</a> <br><small class="roles"> Author, maintainer, copyright holder </small> <a href="https://orcid.org/0000-0002-2140-5352" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 <li>
-<a href="http://kourentzes.com/forecasting/" class="external-link">Nikolaos Kourentzes</a> <br><small class="roles"> Author, copyright holder </small>   </li>
+<a href="https://kourentzes.com/forecasting/" class="external-link">Nikolaos Kourentzes</a> <br><small class="roles"> Author, copyright holder </small>   </li>
 </ul>
 </div>
 
@@ -128,7 +129,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by <a href="http://robjhyndman.com" class="external-link">Rob Hyndman</a>, <a href="http://kourentzes.com/forecasting/" class="external-link">Nikolaos Kourentzes</a>.</p>
+  <p>Developed by <a href="https://robjhyndman.com" class="external-link">Rob Hyndman</a>, <a href="https://kourentzes.com/forecasting/" class="external-link">Nikolaos Kourentzes</a>.</p>
 </div>
 
 <div class="pkgdown-footer-right">

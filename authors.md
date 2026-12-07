@@ -2,38 +2,41 @@
 
 ## Authors
 
-- **[Rob Hyndman](http://robjhyndman.com)**. Author, maintainer,
-  copyright holder.
+- **[Rob Hyndman](https://robjhyndman.com)**. Author, maintainer,
+  copyright holder. [](https://orcid.org/0000-0002-2140-5352)
 
-- **[Nikolaos Kourentzes](http://kourentzes.com/forecasting/)**. Author,
-  copyright holder.
+- **[Nikolaos Kourentzes](https://kourentzes.com/forecasting/)**.
+  Author, copyright holder.
 
 ## Citation
 
 Source:
 [`inst/CITATION`](https://github.com/robjhyndman/thief/blob/master/inst/CITATION)
 
-Hyndman RJ, Kourentzes N (2026). *thief: Temporal HIErarchical
-Forecasting*. R package version 0.3, <http://pkg.robjhyndman.com/thief>.
+Hyndman R, Kourentzes N (2026). *thief: Temporal Hierarchical
+Forecasting*. R package version 0.3.0.9000,
+<https://pkg.robjhyndman.com/thief/>.
 
     @Manual{,
-      title = {{thief}: Temporal HIErarchical Forecasting},
+      title = {{thief}: Temporal Hierarchical Forecasting},
       author = {Rob J Hyndman and Nikolaos Kourentzes},
       year = {2026},
-      note = {R package version 0.3},
-      url = {http://pkg.robjhyndman.com/thief},
+      note = {R package version 0.3.0.9000},
+      url = {https://pkg.robjhyndman.com/thief/},
     }
 
-Athanasopoulos, George, Hyndman, J R, Kourentzes, Nikolaos, Petropoulos,
-Fotios (2017). “Forecasting with temporal hierarchies.” *European
-Journal of Operational Research*, **262**(1), 60–74.
+Athanasopoulos G, Hyndman R, Kourentzes N, Petropoulos F (2017).
+“Forecasting with temporal hierarchies.” *European Journal of
+Operational Research*, **262**(1), 60–74.
+[doi:10.1016/j.ejor.2017.02.046](https://doi.org/10.1016/j.ejor.2017.02.046).
 
     @Article{,
       title = {Forecasting with temporal hierarchies},
-      author = {{Athanasopoulos} and {George} and {Hyndman} and Rob J and {Kourentzes} and {Nikolaos} and {Petropoulos} and {Fotios}},
+      author = {George Athanasopoulos and Rob J Hyndman and Nikolaos Kourentzes and Fotios Petropoulos},
       journal = {European Journal of Operational Research},
       volume = {262},
       number = {1},
       pages = {60--74},
       year = {2017},
+      doi = {10.1016/j.ejor.2017.02.046},
     }

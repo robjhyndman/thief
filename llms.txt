@@ -1,9 +1,8 @@
 # thief: Temporal HIErarchical Forecasting
 
-[![Travis-CI Build
-Status](https://travis-ci.org/robjhyndman/thief.svg?branch=master)](https://travis-ci.org/robjhyndman/thief)
-[![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/thief)](https://cran.r-project.org/package=thief)
-[![Downloads](http://cranlogs.r-pkg.org/badges/thief)](https://cran.r-project.org/package=thief)
+[![R-CMD-check](https://github.com/robjhyndman/thief/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/robjhyndman/thief/actions/workflows/R-CMD-check.yaml)
+[![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/thief)](https://cran.r-project.org/package=thief)
+[![Downloads](https://cranlogs.r-pkg.org/badges/thief)](https://cran.r-project.org/package=thief)
 [![Licence](https://img.shields.io/badge/licence-GPL--3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 
 The R package *thief* provides methods and tools for generating
@@ -14,9 +13,11 @@ Authors: Rob J Hyndman and Nikolaos Kourentzes
 
 This package implements the methods described in
 
-[Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and Petropoulos, F.
-(2016) Forecasting with temporal
-hierarchies.](http://robjhyndman.com/publications/temporal-hierarchies/)
+Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and Petropoulos, F.
+(2017) [Forecasting with temporal
+hierarchies](https://robjhyndman.com/publications/temporal-hierarchies/).
+*European Journal of Operational Research*, **262**(1), 60–74.
+[doi:10.1016/j.ejor.2017.02.046](https://doi.org/10.1016/j.ejor.2017.02.046)
 
 ## Installation
 
@@ -39,7 +40,8 @@ pak::pak("robjhyndman/thief")
 
 ## Usage
 
-``` s
+``` r
+
 library(thief)
 thief(USAccDeaths)
 ```
@@ -54,24 +56,24 @@ This package is free and open source software, licensed under GPL 3.
 
 Produce forecasts using the THieF method
 
-- [`thief()`](http://robjhyndman.github.io/thief/reference/thief.md) :
+- [`thief()`](https://pkg.robjhyndman.com/thief/reference/thief.md) :
   Temporal hierarchical forecasting
 
 ## Helper functions
 
-- [`tsaggregates()`](http://robjhyndman.github.io/thief/reference/tsaggregates.md)
+- [`tsaggregates()`](https://pkg.robjhyndman.com/thief/reference/tsaggregates.md)
   : Non-overlapping temporal aggregation of a time series
-- [`reconcilethief()`](http://robjhyndman.github.io/thief/reference/reconcilethief.md)
+- [`reconcilethief()`](https://pkg.robjhyndman.com/thief/reference/reconcilethief.md)
   : Reconcile temporal hierarchical forecasts
 
 ## Plotting functions
 
-- [`plot(`*`<tsaggregates>`*`)`](http://robjhyndman.github.io/thief/reference/plot.tsaggregates.md)
-  [`autoplot(`*`<tsaggregates>`*`)`](http://robjhyndman.github.io/thief/reference/plot.tsaggregates.md)
+- [`plot(`*`<tsaggregates>`*`)`](https://pkg.robjhyndman.com/thief/reference/plot.tsaggregates.md)
+  [`autoplot(`*`<tsaggregates>`*`)`](https://pkg.robjhyndman.com/thief/reference/plot.tsaggregates.md)
   : Plot time series aggregates
 
 ## Data
 
-- [`AEdemand`](http://robjhyndman.github.io/thief/reference/AEdemand.md)
+- [`AEdemand`](https://pkg.robjhyndman.com/thief/reference/AEdemand.md)
   : Accident and Emergency demand in the UK
 

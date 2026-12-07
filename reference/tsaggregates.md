@@ -1,6 +1,8 @@
 # Non-overlapping temporal aggregation of a time series
 
-Produces all temporal aggregations for frequencies greater than 1
+Computes the non-overlapping temporal aggregates of a time series: the
+sums over every block of `k` consecutive observations, for each `k` that
+is a factor of the seasonal period `m`.
 
 ## Usage
 
@@ -17,11 +19,13 @@ tsaggregates(
 
 - y:
 
-  Univariate time series of class `ts`.
+  Univariate time series. If it is not a `ts` object, it is treated as a
+  time series with frequency `m`.
 
 - m:
 
-  Integer seasonal period
+  Integer seasonal period. Defaults to `frequency(y)`, and must equal it
+  when `y` is a `ts` object.
 
 - align:
 
@@ -31,17 +35,23 @@ tsaggregates(
 
 - aggregatelist:
 
-  User-selected list of aggregates to consider.
+  Optional vector of the orders of aggregation `k` to compute, such as
+  `c(1, 3, 12)` for monthly, quarterly and annual series. Values that
+  are not factors of `m` are ignored. By default, all factors of `m` are
+  used.
 
 ## Value
 
-A list of time series. The first element is the series `y`, followed by
-series with increasing levels of aggregation. The last element is the
-"annual" series (i.e., the series aggregated over all seasons).
+A list of time series of class `tsaggregates`, ordered by increasing
+level of aggregation. The first element is `y` itself when 1 is among
+the orders of aggregation, and the last is the "annual" series (the
+series aggregated over all seasons) when `m` is among them. Observations
+that do not make up a whole block are dropped, from the start of the
+series if `align = "end"` and from the end if `align = "start"`.
 
 ## See also
 
-[`plot.tsaggregates()`](http://robjhyndman.github.io/thief/reference/plot.tsaggregates.md)
+[`plot.tsaggregates()`](https://pkg.robjhyndman.com/thief/reference/plot.tsaggregates.md)
 
 ## Author
 

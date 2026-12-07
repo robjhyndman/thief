@@ -2,7 +2,7 @@
 
 Takes forecasts of time series at all levels of temporal aggregation and
 combines them using the temporal hierarchical approach of Athanasopoulos
-et al (2016).
+et al (2017).
 
 ## Usage
 
@@ -53,7 +53,7 @@ reconcilethief(
 - residuals:
 
   List of residuals corresponding to each of the forecast models. Each
-  element must be a time series of residuals. If `forecast` contains a
+  element must be a time series of residuals. If `forecasts` contains a
   list of forecast objects, then the residuals will be extracted
   automatically and this argument is not needed. However, it will be
   used if not `NULL`.
@@ -66,17 +66,26 @@ reconcilethief(
 
 - aggregatelist:
 
-  (optional) User-selected list of forecast aggregates to consider
+  Deprecated. The aggregation levels are taken from the frequencies of
+  `forecasts`.
 
 ## Value
 
-List of reconciled forecasts in the same format as `forecast`. If
+List of reconciled forecasts in the same format as `forecasts`, ordered
+from the most disaggregated to the most aggregated series. If
 `returnall==FALSE`, only the most disaggregated series is returned.
+
+## References
+
+Athanasopoulos, G., Hyndman, R.J., Kourentzes, N., and Petropoulos, F.
+(2017) Forecasting with temporal hierarchies. *European Journal of
+Operational Research*, **262**(1), 60–74.
+[doi:10.1016/j.ejor.2017.02.046](https://doi.org/10.1016/j.ejor.2017.02.046)
 
 ## See also
 
-[`thief()`](http://robjhyndman.github.io/thief/reference/thief.md),
-[`tsaggregates()`](http://robjhyndman.github.io/thief/reference/tsaggregates.md)
+[`thief()`](https://pkg.robjhyndman.com/thief/reference/thief.md),
+[`tsaggregates()`](https://pkg.robjhyndman.com/thief/reference/tsaggregates.md)
 
 ## Author
 
@@ -99,8 +108,7 @@ reconciled <- reconcilethief(fc)
 
 # Plot forecasts before and after reconcilation
 par(mfrow = c(2, 3))
-for (i in seq_along(fc))
-{
+for (i in seq_along(fc)) {
   plot(reconciled[[i]], main = names(aggts)[i])
   lines(fc[[i]]$mean, col = "red")
 }

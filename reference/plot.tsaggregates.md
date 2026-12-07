@@ -17,11 +17,12 @@ autoplot(object, series = "all", ...)
 - x:
 
   `tsaggregates` object, produced by
-  [`tsaggregates()`](http://robjhyndman.github.io/thief/reference/tsaggregates.md).
+  [`tsaggregates()`](https://pkg.robjhyndman.com/thief/reference/tsaggregates.md).
 
 - series:
 
-  The indexes of the series to plot. By default, all series are plotted.
+  The series to plot, given by their indexes or names. By default, all
+  series are plotted.
 
 - ...:
 
@@ -32,7 +33,7 @@ autoplot(object, series = "all", ...)
 - object:
 
   `tsaggregates` object, produced by
-  [`tsaggregates()`](http://robjhyndman.github.io/thief/reference/tsaggregates.md).
+  [`tsaggregates()`](https://pkg.robjhyndman.com/thief/reference/tsaggregates.md).
 
 ## Author
 
@@ -43,6 +44,8 @@ Rob J Hyndman
 ``` r
 deathagg <- tsaggregates(USAccDeaths)
 plot(deathagg, series = c(1, 2, 4, 6))
+
+plot(deathagg, series = c("Monthly", "Annual"))
 
 
 library(ggplot2)

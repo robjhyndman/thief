@@ -41,10 +41,12 @@ test_that("reconcilethief makes forecasts coherent across all combinations", {
 
 test_that("reconcilethief GLS combinations give coherent forecasts", {
   set.seed(1)
-  # Quarterly data: 7 series in the hierarchy and 20 years of residuals
-  y <- ts(rnorm(80, 100), frequency = 4)
+  # Quarterly data: 7 series in the hierarchy and 20 years of residuals.
+  # Trend models, as mean models would give coherent residuals and
+  # a singular covariance matrix
+  y <- ts(rnorm(80, 100) + 1:80, frequency = 4)
   fc <- lapply(tsaggregates(y), function(x) {
-    forecast::forecast(forecast::ets(x), h = frequency(x))
+    forecast::forecast(forecast::ets(x, model = "AAN"), h = frequency(x))
   })
   for (comb in c("shr", "sam")) {
     rec <- reconcilethief(fc, comb = comb)

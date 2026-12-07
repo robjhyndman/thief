@@ -32,7 +32,8 @@ test_that("thief works with each model and combination", {
 
 test_that("thief works with GLS combinations given enough data", {
   set.seed(1)
-  y <- ts(rnorm(80, 100), frequency = 4)
+  # Trend in the data, as mean models would give coherent residuals
+  y <- ts(rnorm(80, 100) + 1:80, frequency = 4)
   # naive and snaive residuals contain NAs at the start
   for (model in c("ets", "naive", "snaive")) {
     for (comb in c("shr", "sam")) {

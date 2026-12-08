@@ -6,3 +6,4 @@
 ^pkgdown$
 ^\.github$
 ^tasks$
+^cran-comments\.md$

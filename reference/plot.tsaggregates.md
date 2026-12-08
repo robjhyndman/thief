@@ -35,6 +35,13 @@ autoplot(object, series = "all", ...)
   `tsaggregates` object, produced by
   [`tsaggregates()`](https://pkg.robjhyndman.com/thief/reference/tsaggregates.md).
 
+## Value
+
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) is called for
+its side effect and returns `NULL` invisibly.
+[`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
+returns a ggplot object.
+
 ## Author
 
 Rob J Hyndman

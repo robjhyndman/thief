@@ -20,6 +20,10 @@ or \code{\link[forecast:autoplot.ts]{forecast::autoplot.ts()}}.}
 
 \item{object}{\code{tsaggregates} object, produced by \code{\link[=tsaggregates]{tsaggregates()}}.}
 }
+\value{
+\code{plot()} is called for its side effect and returns \code{NULL}
+invisibly. \code{autoplot()} returns a ggplot object.
+}
 \description{
 Plots all temporal aggregations of a time series
 }

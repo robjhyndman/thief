@@ -9,6 +9,9 @@
 #' @param ... Other arguments passed to [stats::plot.ts()]
 #' or [forecast::autoplot.ts()].
 #'
+#' @return `plot()` is called for its side effect and returns `NULL`
+#' invisibly. `autoplot()` returns a ggplot object.
+#'
 #' @method plot tsaggregates
 #'
 #' @examples
